@@ -151,7 +151,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? 'Progression : Responsable Opérations (2020/21) ➔ DBA & Données (2021/23) ➔ Responsable Systèmes IT & Solutions (2023/24)'
         : lang === 'ES'
         ? 'Progresión: Liderazgo Operacional (2020/21) ➔ DBA y Datos (2021/23) ➔ Gerente de Sistemas de TI y Soluciones (2023/24)'
-        : 'Career Progression: Operations Lead (2020/21) ➔ Database Administrator (2021/23) ➔ IT Systems & Solutions Manager (2023/24)';
+        : 'Career Progression: Promoted from Store Operations to establish the IT department from scratch (Founding DBA → IT Lead: Developer, DBA & IT Intern)';
 
     const unifiedRole =
       lang === 'PT'
@@ -160,7 +160,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? 'Responsable des Systèmes IT, Ingénieur Solutions & Lead DBA'
         : lang === 'ES'
         ? 'Gerente de Sistemas de TI, Ingeniero de Soluciones y DBA'
-        : 'IT Systems Manager, Solutions Engineer & Lead DBA';
+        : 'IT Lead & Founding DBA';
 
     const unifiedROI =
       lang === 'PT'
@@ -169,7 +169,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? 'Gouvernance technologique et données unifiée sur 5 magasins physiques (+500 000 transactions/mois et 30 000 SKUs) et réduction de 70% du gaspillage avec +50% de productivité.'
         : lang === 'ES'
         ? 'Gobernanza tecnológica y de datos unificada en 5 tiendas físicas (+500.000 transacciones/mes y 30.000 SKUs), reduciendo el descarte en un 70% con +50% de productividad.'
-        : 'Unified IT & data governance across 5 enterprise stores for 500,000+ monthly transactions (30,000 SKUs) while slashing physical production waste by 70% with +50% throughput.';
+        : 'Built the IT function from scratch and led a multidisciplinary team (Developer, DBA, IT Intern) across 5 stores (500k+ monthly transactions, 30k SKUs), onboarding and mentoring staff while creating troubleshooting SOPs and runbooks for non-technical store personnel.';
 
     const unifiedFeat =
       lang === 'PT'
@@ -178,7 +178,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? "Mise en œuvre d'un plan de reprise après sinistre (DR/BCP) restaurant les données en 24h, synchronisation POS/ERP en temps réel (standard GS1) et application de la Théorie des files d'attente."
         : lang === 'ES'
         ? 'Implementó plan de Disaster Recovery (DR/BCP) recuperando datos críticos en 24h, logró sincronización GS1/POS en tiempo real en 30.000 SKUs y aplicó Teoría de Colas a la producción.'
-        : 'Architected Disaster Recovery (DR/BCP) restoring critical data within 24h, achieved sub-second GS1 catalog/POS sync across 30k SKUs, and applied Queueing Theory to physical factory workflows.';
+        : 'Handled ticket intake, triage, routing, and SLA tracking in Jira and Asana; supported and troubleshot real-time REST APIs with distributed POS (including WAN/offline failover resilience), GS1 workflows, and electronic shelf tags, engineered MS SQL Server and Sybase mirroring, and executed DR/BCP restoring 1 month of data within 24 hours.';
 
     const unifiedSolution =
       lang === 'PT'
@@ -187,7 +187,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? "Développement de microservices et APIs RESTful en C#/.NET reliant le standard GS1 à l'ERP avec haute résilience, optimisation ETL et flux Just-in-Time."
         : lang === 'ES'
         ? 'Desarrolló microservicios y APIs RESTful en C#/.NET conectando el estándar GS1 al ERP con tolerancia a fallos, optimizó ETL y aplicó cadencia Just-in-Time.'
-        : 'Engineered resilient C#/.NET RESTful microservices integrating GS1 catalog standards with enterprise ERP, automated relational ETL pipelines, and enforced Just-in-Time predictive demand forecasting.';
+        : 'Isolated multi-layer production faults across physical/logical networks, Firewalls, VPNs, on-site hardware/peripherals, and APIs using Wireshark, Postman, curl, and SQL/scripting for log processing.';
 
     consolidatedSummerhill = {
       id: 'summerhill-consolidated',
@@ -215,7 +215,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? 'Progression : Analyste Support (2007/08) ➔ Ing. Support I (2011) ➔ Ing. Support II (2014) ➔ Ing. Support III (2015/16) ➔ Coordination Technique par intérim'
         : lang === 'ES'
         ? 'Progresión: Analista de Soporte (2007/08) ➔ Ing. de Soporte I (2011) ➔ Ing. de Soporte II (2014) ➔ Ing. de Soporte III (2015/16) ➔ Coordinación Técnica Interina'
-        : 'Career Progression: Support Analyst (2007/08) ➔ Support Eng. I (2011) ➔ Support Eng. II (2014) ➔ Support Eng. III (2015/16) ➔ Acting Technical Coordinator';
+        : 'Career Progression: Support Analyst (2007) → Support Eng. I (2011) → Support Eng. II (2014) → Support Eng. III (2015–2016) → Acting Technical Coordinator';
 
     const unifiedRole =
       lang === 'PT'
@@ -224,7 +224,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? 'Ingénieur Support Technique III (Télécoms, CTI & Automatisation)'
         : lang === 'ES'
         ? 'Ingeniero de Soporte Técnico III (Telecomunicaciones, CTI y Automatización)'
-        : 'Technical Support Engineer III (Telecom, CTI & Automation)';
+        : 'Tier-3 Support Specialist (CTI & Telecom)';
 
     const unifiedROI =
       lang === 'PT'
@@ -233,7 +233,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? "Garantie de 99,98% de disponibilité opérationnelle pour +40 000 postes (+500k$ d'économies) et réduction de 99,8% du temps de traitement des rapports (de 7 jours à 20 minutes)."
         : lang === 'ES'
         ? 'Garantizó el 99,98% de disponibilidad operativa para más de 40.000 puestos (ahorro de US$ 500k+) y reducción del 99,8% en el tiempo de procesamiento de informes (de 7 días a 20 minutos).'
-        : '99.98% operational uptime across mission-critical infrastructure for 40,000+ workstations (US$ 500k+ saved) and 99.8% reduction in reporting processing latency (from 7 days down to 20 minutes).';
+        : 'Owned Tier-3 incidents end-to-end across CTI, IVR, predictive dialers (Avaya), and voice/screen recorders (Nice Perform) for 40,000+ workstations (99.98% uptime, <1-hour SLAs, US$ 500k+ saved) and authored formal diplomatic client RCA reports for major Brazilian banks and telecoms.';
 
     const unifiedFeat =
       lang === 'PT'
@@ -242,7 +242,7 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? "Conception de pipelines d'ingestion pour +100 000 enregistrements quotidiens de voix et développement de flux ETL en T-SQL réduisant les audits d'une semaine à 10 secondes."
         : lang === 'ES'
         ? 'Diseñó pipelines continuos de ingestión para más de 100.000 registros diarios de voz y esteiras ETL en T-SQL que redujeron auditorías de 1 semana a 10 segundos.'
-        : 'Engineered continuous voice ingestion pipelines for 100,000+ daily records and developed automated T-SQL/Shell ETL scripts slashing manual audit routines from 1 week to 10 seconds.';
+        : 'Uncovered systemic patterns across 100,000+ daily records to create playbooks, build automated fixes (-99.8% reporting time; reducing audits from 1 week to 10 seconds), and drive vendor tickets to official patches.';
 
     const unifiedSolution =
       lang === 'PT'
@@ -251,13 +251,13 @@ export function getConsolidatedCareerNodes(nodes: ArchitectureNode[], lang: AppL
         ? 'Gestion du trafic massif voix/données 24/7 (Windows/Linux, LAN/WAN, SIP/VoIP, CTI et composeurs prédictifs) combinée à des procédures T-SQL optimisées sans intervention manuelle.'
         : lang === 'ES'
         ? 'Gestión de tráfico masivo de voz y datos (Windows/Linux, LAN/WAN, SIP/VoIP, CTI y marcadores predictivos) integrada con procedimientos T-SQL optimizados.'
-        : 'Administered 24/7 high-availability telecom infrastructure (Windows/Linux, LAN/WAN, SIP/VoIP, predictive dialers and CTI) combined with optimized T-SQL stored procedures and database automation.';
+        : 'Received, created, triaged, routed, and closed Tier-3 incident tickets across enterprise ITSM ticketing workflows—enforcing evidence-based fault isolation across Dev, Networks (LAN/WAN, SIP/VoIP), Firewalls, Windows/Linux OS, Active Directory, Databases, or external vendors before escalating.';
 
     consolidatedAtento = {
       id: 'atento-consolidated',
       company: 'Atento',
       role: unifiedRole,
-      period: 'Jan 2008 - Dec 2016',
+      period: 'Oct 2007 – Dec 2016',
       location: 'São Paulo, Brazil',
       careerProgression: progressionText,
       businessValue: unifiedROI,
