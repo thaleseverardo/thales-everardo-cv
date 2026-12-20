@@ -49,15 +49,10 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
 
     const updateDimensions = () => {
       const clientWidth = el.clientWidth || 1000;
-      // Sincroniza estritamente com o breakpoint do App Shell (768px de viewport real)
-      const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : clientWidth < 768;
-      const clientHeight = isMobile
-        ? 110 + CURRICULUM_NODES.length * 185
-        : Math.max(el.clientHeight || 650, 560);
-
+      const clientHeight = el.clientHeight || 650;
       setContainerSize({
         width: clientWidth,
-        height: clientHeight,
+        height: Math.max(clientHeight, 560),
       });
     };
 
@@ -77,35 +72,82 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
 
   const isSmallScreen = typeof window !== 'undefined' ? window.innerWidth < 768 : containerSize.width < 768;
 
-  const nodeCoordinates = useMemo(() => {
+  // Layout matemático garantidamente livre de sobreposição em Desktop (3x2), Tablet (2x3) e Mobile (1xN)
+  const graphLayout = useMemo(() => {
+    const NODE_ORDER = [
+      'INGESTION_LAYER',
+      'LATENCY_OPTIMIZER',
+      'SYNC_GATEWAY',
+      'DATA_PURGE_NODE',
+      'PHYSICAL_OPTIMIZER_NODE',
+      'PERSISTENCE_LAYER',
+    ];
+
+    const orderedNodes = [...CURRICULUM_NODES].sort((a, b) => {
+      const idxA = NODE_ORDER.indexOf(a.id);
+      const idxB = NODE_ORDER.indexOf(b.id);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a.number.localeCompare(b.number);
+    });
+
     const coords: Record<string, { x: number; y: number }> = {};
+    const CARD_EST_H = 198;
 
     if (isSmallScreen) {
+      const padX = 16;
+      const cardWidth = Math.max(260, Math.min(340, containerSize.width - padX * 2));
+      const stepY = 235;
+      const padTop = 36;
       const centerX = containerSize.width / 2;
-      CURRICULUM_NODES.forEach((node, idx) => {
+
+      orderedNodes.forEach((node, idx) => {
         coords[node.id] = {
           x: centerX,
-          y: 95 + idx * 180,
+          y: padTop + CARD_EST_H / 2 + idx * stepY,
         };
       });
-      return coords;
+
+      const canvasHeight = Math.max(
+        containerSize.height,
+        padTop * 2 + orderedNodes.length * stepY
+      );
+      return { coords, cardWidth, canvasWidth: containerSize.width, canvasHeight };
     }
 
-    const paddingX = 140;
-    const paddingY = 100;
-    const usableW = Math.max(containerSize.width - paddingX * 2, 450);
-    const usableH = Math.max(containerSize.height - paddingY * 2, 380);
+    const cols = containerSize.width >= 1060 ? 3 : 2;
+    const rows = Math.ceil(orderedNodes.length / cols);
+    const padX = cols === 3 ? 36 : 32;
+    const gapX = cols === 3 ? 44 : 40;
+    const gapY = 56;
+    const padY = 40;
 
-    CURRICULUM_NODES.forEach((node) => {
-      const pos = mode === 'PHYSICAL_OPERATIONS' ? node.position.physical : node.position.digital;
+    const maxCardW = Math.floor((containerSize.width - padX * 2 - gapX * (cols - 1)) / cols);
+    const cardWidth = Math.max(260, Math.min(340, maxCardW));
+
+    const totalGridW = cols * cardWidth + (cols - 1) * gapX;
+    const totalGridH = rows * CARD_EST_H + (rows - 1) * gapY;
+
+    const canvasWidth = Math.max(containerSize.width, totalGridW + padX * 2);
+    const canvasHeight = Math.max(containerSize.height, totalGridH + padY * 2);
+
+    const startX = (canvasWidth - totalGridW) / 2 + cardWidth / 2;
+    const startY = (canvasHeight - totalGridH) / 2 + CARD_EST_H / 2;
+
+    orderedNodes.forEach((node, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
       coords[node.id] = {
-        x: paddingX + (pos.x / 100) * usableW,
-        y: paddingY + (pos.y / 100) * usableH,
+        x: startX + col * (cardWidth + gapX),
+        y: startY + row * (CARD_EST_H + gapY),
       };
     });
 
-    return coords;
-  }, [containerSize, mode, isSmallScreen]);
+    return { coords, cardWidth, canvasWidth, canvasHeight };
+  }, [containerSize, isSmallScreen, mode]);
+
+  const nodeCoordinates = graphLayout.coords;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -135,20 +177,20 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
     let step = 0;
 
     const render = () => {
-      ctx.clearRect(0, 0, containerSize.width, containerSize.height);
+      ctx.clearRect(0, 0, graphLayout.canvasWidth, graphLayout.canvasHeight);
       step += 0.015;
 
       const gridSize = 40;
       ctx.lineWidth = 1;
       ctx.strokeStyle = theme === 'dark' ? 'rgba(39, 39, 42, 0.35)' : 'rgba(226, 232, 240, 0.8)';
       ctx.beginPath();
-      for (let x = 0; x < containerSize.width; x += gridSize) {
+      for (let x = 0; x < graphLayout.canvasWidth; x += gridSize) {
         ctx.moveTo(x, 0);
-        ctx.lineTo(x, containerSize.height);
+        ctx.lineTo(x, graphLayout.canvasHeight);
       }
-      for (let y = 0; y < containerSize.height; y += gridSize) {
+      for (let y = 0; y < graphLayout.canvasHeight; y += gridSize) {
         ctx.moveTo(0, y);
-        ctx.lineTo(containerSize.width, y);
+        ctx.lineTo(graphLayout.canvasWidth, y);
       }
       ctx.stroke();
 
@@ -207,7 +249,7 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
 
     render();
     return () => cancelAnimationFrame(animationFrameId);
-  }, [containerSize, nodeCoordinates, theme, isPurgeExecuted, isSyncActive, hoveredNodeId, isSmallScreen]);
+  }, [graphLayout, nodeCoordinates, theme, isPurgeExecuted, isSyncActive, hoveredNodeId, isSmallScreen]);
 
   const renderShapeIcon = (shape: NodeVisualShape) => {
     switch (shape) {
@@ -231,14 +273,15 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full flex-1 select-none transition-colors ${
-        isSmallScreen ? 'overflow-y-auto overflow-x-hidden min-h-screen pb-16' : 'overflow-hidden'
+      className={`relative w-full flex-1 select-none transition-colors overflow-y-auto overflow-x-hidden ${
+        isSmallScreen ? 'min-h-screen pb-16' : ''
       } ${theme === 'dark' ? 'bg-[#09090b]' : 'bg-slate-50'}`}
     >
       <canvas
         ref={canvasRef}
-        width={containerSize.width}
-        height={containerSize.height}
+        width={graphLayout.canvasWidth}
+        height={graphLayout.canvasHeight}
+        style={{ width: `${graphLayout.canvasWidth}px`, height: `${graphLayout.canvasHeight}px` }}
         className="absolute inset-0 pointer-events-none z-0"
       />
 
@@ -266,8 +309,8 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
       )}
 
       <div
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{ minHeight: `${containerSize.height}px` }}
+        className="relative z-10 pointer-events-none"
+        style={{ width: `${graphLayout.canvasWidth}px`, height: `${graphLayout.canvasHeight}px` }}
       >
         <h2 className="sr-only">
           {t(language, 'canvas.mapSrOnly')}
@@ -293,6 +336,7 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
               style={{
                 left: `${coords.x}px`,
                 top: `${coords.y}px`,
+                width: `${graphLayout.cardWidth}px`,
                 transform: 'translate(-50%, -50%)',
               }}
               onMouseEnter={() => setHoveredNodeId(node.id)}
@@ -306,7 +350,7 @@ export const SystemCanvas: React.FC<SystemCanvasProps> = ({
                   onSelectNode(node.id);
                                   }
               }}
-              className={`absolute pointer-events-auto cursor-pointer w-80 sm:w-85 rounded-xl border transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-hidden ${
+              className={`absolute pointer-events-auto cursor-pointer rounded-xl border transition-all duration-200 group hover:z-30 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-hidden ${
                 !isMatching
                   ? 'opacity-25 grayscale scale-95 z-10'
                   : 'opacity-100 scale-100 z-20'

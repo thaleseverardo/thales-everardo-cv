@@ -578,7 +578,7 @@ export async function generateVectorResumePdf(payload: PdfResumePayload): Promis
         : cert.issuer
         ? `**${cert.title}** — ${cert.issuer}`
         : `**${cert.title}**`;
-      drawRichMarkdownText(certMd, MARGIN_X + 4.2, CONTENT_W - 4.2, 8.35, lh(3.62), '•');
+      drawRichMarkdownText(certMd, MARGIN_X + 4.2, CONTENT_W - 4.2, 8.0, lh(3.55), '•');
       y += gap(1.0);
     });
     y += gap(3.4);

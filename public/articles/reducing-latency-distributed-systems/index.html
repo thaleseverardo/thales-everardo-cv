@@ -89,7 +89,7 @@
       <article>
         
           <h2>1. The Latency Bottleneck: 7 Days to Settle</h2>
-          <p>Enterprise accounting and multi-tenant payroll pipelines frequently suffer from compounding bottlenecks: unindexed table scans, nested cursor loops, and sequential procedural logic executing across millions of rows.</p>
+          <p>Enterprise reporting and operational audit pipelines frequently suffer from compounding bottlenecks: unindexed table scans, non-SARGable queries, nested cursor loops, and manual cross-system verification across hundreds of thousands of daily records.</p>
           <h2>2. Deep Execution Plan Profiling</h2>
           <p>Eliminating bottlenecks requires inspecting execution plans at the CPU and I/O subsystem level. Key interventions include replacing key lookups with covering clustered indices, rewriting scalar subqueries into set-based relational operations, and enforcing index partition alignment.</p>
           <h2>3. Multithreaded Asynchronous Pipeline</h2>

@@ -17,7 +17,7 @@ export interface LocalizedCareerItem {
 const REGIONAL_NODE_OVERLAYS: Record<'ES' | 'FR', Record<string, Partial<NodeTranslation>>> = {
   ES: {
     DATA_PURGE_NODE: {
-      role: 'Staff Systems Engineer y Arquitecto de Sistemas',
+      role: 'Analista Desarrollador y Desarrollador de Software',
       businessValue: 'Cero bloqueos en producción y mitigación total de riesgos de indisponibilidad durante cierres fiscales críticos.',
       engineeringFeat: 'Purga asíncrona particionada de 11TB de logs transaccionales en SQL Server sin bloqueos transaccionales en caliente.',
       architecturalSolution: 'Construcción de pipeline desacoplado en lotes dinámicos con monitoreo de telemetría de buffers de log y control de presión.',
@@ -49,7 +49,7 @@ const REGIONAL_NODE_OVERLAYS: Record<'ES' | 'FR', Record<string, Partial<NodeTra
   },
   FR: {
     DATA_PURGE_NODE: {
-      role: 'Staff Systems Engineer & Architecte Systèmes',
+      role: 'Analyste Développeur & Développeur Logiciel',
       businessValue: 'Zéro verrouillage en production et élimination des risques de panne lors des clôtures fiscales critiques.',
       engineeringFeat: 'Purge asynchrone partitionnée de 11 To de journaux sur SQL Server sans lock escalations en production.',
       architecturalSolution: "Conception d'un pipeline découplé par lots dynamiques avec surveillance télémétrique de la pression des journaux.",

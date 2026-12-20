@@ -116,7 +116,7 @@ for (const lang of languages) {
           <li><a href="https://thaleseverardo.github.io/thales-everardo-cv/en/">English (EN)</a></li>
           <li><a href="https://thaleseverardo.github.io/thales-everardo-cv/es/">Español (ES)</a></li>
           <li><a href="https://thaleseverardo.github.io/thales-everardo-cv/fr/">Français (FR)</a></li>
-          <li><a href="https://thaleseverardo.github.io/thales-everardo-cv/projects/magalu-11tb-purge/">Projetos</a></li>
+          <li><a href="https://thaleseverardo.github.io/thales-everardo-cv/projects/">Case Studies</a></li>
           <li><a href="https://thaleseverardo.github.io/thales-everardo-cv/articles/database-partitioning-distributed-systems/">Artigos</a></li>
         </ul>
       </nav>
@@ -155,7 +155,10 @@ const getSubdirectories = (parentPath) => {
 };
 
 const articles = getSubdirectories(path.join(publicDir, 'articles'));
-const projects = getSubdirectories(path.join(publicDir, 'projects'));
+const LEGACY_REDIRECT_SLUGS = new Set(['magalu-11tb-purge', 'gps-financial-latency', 'ambar-gs1-sync']);
+const projects = getSubdirectories(path.join(publicDir, 'projects')).filter(
+  (name) => !LEGACY_REDIRECT_SLUGS.has(name)
+);
 
 // Bloco comum de anotações recíprocas (exatamente igual para todas as páginas do cluster)
 const reciprocalHreflangBlock = `    <xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}/pt/"/>
