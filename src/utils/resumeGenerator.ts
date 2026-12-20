@@ -3,22 +3,24 @@ import { CURRICULUM_NODES, PROFILE_DATA } from '../data/curriculumData';
 import { t, getNodeContent } from '../i18n/translations';
 
 export function getProfileTitle(lang: AppLanguage): string {
-  if (lang === 'EN') return 'Senior Technical Support & Integration Specialist | Hardware, Networks, Databases & REST APIs';
-  return 'Staff Systems Engineer   |   Principal Systems Architect';
+  if (lang === 'PT') return 'Especialista em Suporte Técnico Sênior & Integrações | Hardware, Redes, Bancos de Dados & APIs REST';
+  if (lang === 'ES') return 'Especialista en Soporte Técnico Senior e Integraciones | Hardware, Redes, Bases de Datos y APIs REST';
+  if (lang === 'FR') return 'Spécialiste Support Technique Senior & Intégrations | Matériel, Réseaux, Bases de Données & APIs REST';
+  return 'Senior Technical Support & Integration Specialist | Hardware, Networks, Databases & REST APIs';
 }
 
 export function getProfileLocation(lang: AppLanguage): string {
-  if (lang === 'PT') return 'São Paulo, Brasil & Toronto, ON   |   Ex-Residente   |   Realocação para o Canadá';
-  if (lang === 'FR') return 'São Paulo, Brésil & Toronto, ON   |   Ancien Résident   |   Relocalisation au Canada';
-  if (lang === 'ES') return 'São Paulo, Brasil y Toronto, ON   |   Ex-residente   |   Relocalización a Canadá';
+  if (lang === 'PT') return 'São Paulo, SP, Brasil (Remoto — Fuso Horário US Eastern Time | Compatível Qui–Seg)';
+  if (lang === 'FR') return 'São Paulo, SP, Brésil (Télétravail — Fuseau US Eastern Time | Compatible Jeu–Lun)';
+  if (lang === 'ES') return 'São Paulo, SP, Brasil (Remoto — Zona Horaria US Eastern Time | Compatible Jue–Lun)';
   return 'São Paulo, SP, Brazil (Remote — US Eastern Time | Thu–Mon Schedule Compatible)';
 }
 
 export function getLanguagesSummary(lang: AppLanguage): string {
-  if (lang === 'PT') return 'Inglês (Fluente — Mais de 3 Anos de Experiência no Canadá)   |   Português (Nativo)';
-  if (lang === 'FR') return "Anglais (Courant — 3+ Ans d'Expérience Professionnelle au Canada)   |   Portugais (Natif)";
-  if (lang === 'ES') return 'Inglés (Fluido — Más de 3 Años de Experiencia Laboral en Canadá)   |   Portugués (Nativo)';
-  return 'English (Fluent — 3+ Yrs Canadian Work Experience)   |   Portuguese (Native)';
+  if (lang === 'PT') return 'Inglês (Fluente — CEFR C1, 3,5+ Anos no Canadá) | Português (Nativo — C2) | Espanhol (A2) | Francês (A2)';
+  if (lang === 'FR') return 'Anglais (Courant — CEFR C1, 3,5+ Ans au Canada) | Portugais (Natif — C2) | Espagnol (A2) | Français (A2)';
+  if (lang === 'ES') return 'Inglés (Fluido — CEFR C1, 3,5+ Años en Canadá) | Portugués (Nativo — C2) | Español (A2) | Francés (A2)';
+  return 'English (Fluent — CEFR C1, 3.5+ Yrs Canadian Work Experience) | Portuguese (Native — C2) | Spanish (A2) | French (A2)';
 }
 
 export function getLanguagesLabel(lang: AppLanguage): string {
@@ -29,17 +31,16 @@ export function getLanguagesLabel(lang: AppLanguage): string {
 }
 
 export function getProfileSummary(lang: AppLanguage): string {
-  if (lang === 'PT') return PROFILE_DATA.summaryPT;
+  if (lang === 'PT') {
+    return 'Especialista prático em Suporte Técnico Sênior e Operações de TI com **mais de 15 anos de experiência corporativa**—incluindo **8+ anos conduzindo incidentes Tier-2/Tier-3 sob SLAs inferiores a 1 hora** e **3,5+ anos no Canadá**. Histórico comprovado isolando falhas multicamadas em APIs cloud/REST (AWS CloudWatch, correlação de logs com trace_id, Postman, curl), redes (TCP/IP, Firewalls, VPNs, Wireshark), dispositivos físicos/periféricos (PDV/POS, etiquetas eletrônicas, telefonia CTI/VoIP) e bancos de dados (MS SQL Server, Sybase, Oracle, PostgreSQL). Igualmente confortável resolvendo escalonamentos diários de linha de frente/Tier-3 e construindo SOPs, playbooks e bases de conhecimento—tendo **estruturado um departamento de TI do zero (de DBA Fundador a Líder de TI)** enquanto mentorava equipes e atuava com comunicação calma junto a áreas não técnicas e times de engenharia.';
+  }
   if (lang === 'ES') {
-    return 'Arquitecto de Sistemas y Staff Systems Engineer con más de 15 años de experiencia en TI corporativa, sistemas de misión crítica y arquitecturas de alta disponibilidad y resiliencia. Sólida trayectoria en diagnósticos profundos de sistemas, recuperación de incidentes bajo SLAs inferiores a 1 hora para instituciones financieras Tier-1 y optimización de rendimiento en bases de datos corporativas, complementada por más de 3 años de liderazgo en TI y arquitectura de datos ERP en Toronto, Canadá. Actualmente enfocado en el desarrollo y la arquitectura de productos SaaS, aplicando patrones orientados a eventos (CQRS, Event Sourcing), seguridad Zero-Trust y explorando la integración de recursos de IA.';
+    return 'Especialista práctico en Soporte Técnico Senior y Operaciones de TI con **más de 15 años de experiencia corporativa**—incluyendo **8+ años gestionando incidentes Tier-2/Tier-3 bajo SLAs inferiores a 1 hora** y **3,5+ años en Canadá**. Trayectoria comprobada aislando fallos multicapa en APIs cloud/REST (AWS CloudWatch, correlación de logs con trace_id, Postman, curl), redes (TCP/IP, Firewalls, VPNs, Wireshark), dispositivos físicos/periféricos (POS, etiquetas electrónicas, telefonía CTI/VoIP) y bases de datos (MS SQL Server, Sybase, Oracle, PostgreSQL). Igualmente cómodo resolviendo escalaciones diarias de primera línea/Tier-3 y creando SOPs, playbooks y bases de conocimiento—habiendo **creado un departamento de TI desde cero (de DBA Fundador a Líder de TI)** mientras mentoraba equipos y colaboraba con calma con stakeholders no técnicos e ingeniería.';
   }
   if (lang === 'FR') {
-    return "Architecte Systèmes & Staff Systems Engineer avec plus de 15 ans d'expérience dans l'IT d'entreprise, les environnements de mission critique et les architectures de haute disponibilité et résilience. Solide expertise en diagnostics approfondis de systèmes, résolution d'incidents sous SLA stricts de moins d'une heure pour des institutions financières Tier-1 et optimisation de performance des bases de données d'entreprise, complétée par plus de 3 ans de leadership IT et d'architecture de données ERP à Toronto, Canada. Actuellement dédié au développement et à l'architecture de produits SaaS, appliquant les paradigmes orientés événements (CQRS, Event Sourcing), la sécurité Zero-Trust et explorant l'intégration de capacités d'IA.";
+    return "Spécialiste terrain en Support Technique Senior et Opérations IT avec **plus de 15 ans d'expérience en entreprise**—dont **8+ ans en pilotage d'incidents Tier-2/Tier-3 sous SLA <1 heure** et **3,5+ ans au Canada**. Expertise démontrée dans l'isolation de pannes multicouches sur APIs cloud/REST (AWS CloudWatch, corrélation de logs trace_id, Postman, curl), réseaux (TCP/IP, Pare-feux, VPN, Wireshark), équipements physiques/périphériques (POS, étiquettes électroniques, téléphonie CTI/VoIP) et bases de données (MS SQL Server, Sybase, Oracle, PostgreSQL). À l'aise autant dans la résolution quotidienne d'escalades Tier-3 que dans la rédaction de SOP, playbooks et bases de connaissances—ayant **bâti un département IT de zéro (DBA Fondateur à Responsable IT)** tout en accompagnant les équipes et les parties prenantes non techniques.";
   }
-  if (lang === 'EN') {
-    return 'Hands-on Senior Technical Support and IT Operations Specialist with **15+ years of enterprise experience**—including **8+ years owning Tier-2/Tier-3 incidents under <1-hour SLAs** and **3.5+ years in Canada**. Proven track record isolating multi-layer faults across cloud/REST APIs (AWS CloudWatch, trace_id log correlation, Postman, curl), networks (TCP/IP, Firewalls, VPNs, Wireshark), physical devices/peripherals (POS, electronic shelf tags, CTI/VoIP telephony), and databases (MS SQL Server, Sybase, Oracle, PostgreSQL). Equally comfortable resolving daily frontline/Tier-3 escalations directly and building SOPs, playbooks, and knowledge bases—having **established an IT department from scratch (Founding DBA to IT Lead)** while mentoring staff and partnering calmly with non-technical stakeholders and engineering teams.';
-  }
-  return PROFILE_DATA.summary;
+  return 'Hands-on Senior Technical Support and IT Operations Specialist with **15+ years of enterprise experience**—including **8+ years owning Tier-2/Tier-3 incidents under <1-hour SLAs** and **3.5+ years in Canada**. Proven track record isolating multi-layer faults across cloud/REST APIs (AWS CloudWatch, trace_id log correlation, Postman, curl), networks (TCP/IP, Firewalls, VPNs, Wireshark), physical devices/peripherals (POS, electronic shelf tags, CTI/VoIP telephony), and databases (MS SQL Server, Sybase, Oracle, PostgreSQL). Equally comfortable resolving daily frontline/Tier-3 escalations directly and building SOPs, playbooks, and knowledge bases—having **established an IT department from scratch (Founding DBA to IT Lead)** while mentoring staff and partnering calmly with non-technical stakeholders and engineering teams.';
 }
 
 export function getEducationDegree(degree: string, degreePT: string, lang: AppLanguage): string {
@@ -142,6 +143,231 @@ Oct 2007 – Dec 2016 | São Paulo, Brazil
 
 English: Fluent / Full Professional Working Proficiency (CEFR C1 — 3.5+ Years Canadian Work Experience)
 Portuguese: Native (CEFR C2) | Spanish: Elementary (A2) | French: Elementary (A2)
+`;
+  }
+
+  const contactEmail = isAuthenticated && email ? email : t(lang, 'resume.protectedNotice');
+  const contactPhone = isAuthenticated && phone ? phone : t(lang, 'resume.protectedNotice');
+
+  if (lang === 'PT') {
+    return `# THALES EVERARDO ALBUQUERQUE REIS
+**${getProfileTitle('PT')}**
+${getProfileLocation('PT')}
+Email: ${contactEmail} | Telefone: ${contactPhone}
+LinkedIn: [linkedin.com/in/thaleseverardo](https://linkedin.com/in/thaleseverardo) | GitHub: [github.com/thaleseverardo](https://github.com/thaleseverardo) | Portfólio: [thaleseverardo.github.io/thales-everardo-cv](https://thaleseverardo.github.io/thales-everardo-cv)
+
+---
+
+## RESUMO PROFISSIONAL
+
+${getProfileSummary('PT')}
+
+---
+
+## EXPERIÊNCIA PROFISSIONAL
+
+**Nexa Platform — Engenheiro Líder de Soluções & Integração**
+Fev 2024 – Atual | São Paulo, Brasil (Remoto)
+* Realizou suporte e troubleshooting de uma **plataforma multi-tenant de integração** abrangendo webhooks de parceiros em tempo real, APIs REST seguras e widget cliente JavaScript incorporável.
+* Analisou logs JSON estruturados e diagnósticos no **AWS CloudWatch** usando **correlação ponta a ponta por trace_id** para isolar erros de integração do lado do parceiro de falhas da plataforma e guiar desenvolvedores externos até a solução.
+* Validou payloads de API, entregas de webhooks (**HMAC-SHA256**) e fluxos de credenciais com **AWS KMS (AES-256-GCM)** utilizando suítes diagnósticas em **Postman e curl**.
+* **Tecnologias:** REST APIs, AWS KMS, AWS CloudWatch, trace_id Logging, Webhooks, Postman, curl, TypeScript, Node.js, React
+
+**Summerhill Market — Líder de TI & DBA Fundador**
+Jul 2020 – Fev 2024 | Toronto, ON, Canadá
+*Progressão de Carreira: Promovido de Operações de Loja para estruturar o departamento de TI do zero (DBA Fundador → Líder de TI: Desenvolvedor, DBA & Estagiário de TI)*
+* **Estruturou a área de TI do zero** e liderou uma equipe multidisciplinar (Desenvolvedor, DBA, Estagiário de TI) em **5 lojas (500 mil+ transações/mês, 30 mil SKUs)**, criando SOPs e runbooks de troubleshooting para equipes não técnicas.
+* Conduziu triagem, roteamento e controle de SLA no **Jira e Asana**; suportou **APIs REST com PDVs distribuídos** (resiliência WAN/failover offline), GS1 e etiquetas eletrônicas, **espelhamento MS SQL Server/Sybase** e **DR/BCP restaurando 1 mês de dados em 24 horas**.
+* Isolou falhas multicamadas em redes físicas/lógicas, **Firewalls, VPNs**, hardware/periféricos e APIs com **Wireshark, Postman, curl** e SQL/scripts.
+* **Tecnologias:** Jira, Asana, Distributed POS & Peripherals, Electronic Shelf Tags, GS1 Workflows, REST APIs, Firewalls, VPNs, Wireshark, MS SQL Server, Sybase, Postman, curl, SQL, Scripting, DR/BCP
+
+**Altitude Software & Grupo Ultra — Analista Desenvolvedor & Desenvolvedor de Software**
+Jan 2017 – Jun 2019 | São Paulo, Brasil (Contrato)
+* **Recuperou 11 Terabytes de espaço em disco** em bancos de produção a **99% de capacidade** sem downtime e com **zero falhas de rollback transacional**.
+* Formulou estratégia auditada de arquivamento/expurgo em lotes, engenharia reversa de e-commerce legado, **refatorou consultas não-SARGable** e **reconstruiu índices clusterizados**.
+* **Tecnologias:** Jira, MS SQL Server, Sybase, Oracle DB, T-SQL Tuning, Index Defragmentation, C#, .NET Framework
+
+**Atento — Especialista de Suporte Tier-3 (CTI & Telecom)**
+Out 2007 – Dez 2016 | São Paulo, Brasil
+*Progressão de Carreira: Analista de Suporte (2007) → Eng. I (2011) → Eng. II (2014) → Eng. III (2015–2016) → Coordenador Técnico Interino*
+* Assumiu **incidentes Tier-3 ponta a ponta** em CTI, URA, discadores (**Avaya**) e gravadores (**Nice Perform**) para **40.000+ estações (99,98% uptime, SLAs <1h, US$ 500 mil+ economizados)** com relatórios diplomáticos de RCA.
+* Automatizou correções (**-99,8% tempo de relatórios**; **auditorias de 1 semana para 10s**), playbooks e tickets com fabricantes até patches oficiais.
+* Operou **fluxos ITSM/ticketing** com **isolamento baseado em evidências** entre Dev, Redes (LAN/WAN, SIP/VoIP), Firewalls, Windows/Linux, Active Directory, Bancos ou fornecedores.
+* **Tecnologias:** Enterprise ITSM / Ticketing Workflows, Tier-3 Support, CTI / IVR / Dialers (Avaya, Nice Perform), Active Directory, TCP/IP & Routing, SIP / VoIP, Windows & Linux OS, Firewalls, Bash / Batch Scripting, T-SQL Automation, RCA Reports
+
+---
+
+## COMPETÊNCIAS TÉCNICAS & OPERACIONAIS
+* **Liderança de Suporte & ITSM:** Tier-2 / Tier-3, Triagem, RCA, SLA (<1h), Playbooks/SOPs, Mentoria, Jira, Asana, Enterprise ITSM.
+* **Hardware, Periféricos & Redes:** TCP/IP, LAN/WAN, Firewalls, VPNs, Wireshark, Windows/Linux, Active Directory, POS, GS1, CTI/IVR/SIP & VoIP.
+* **APIs, Cloud & Observabilidade:** RESTful APIs, Postman, curl, AWS (CloudWatch, KMS, API Gateway, Lambda), trace_id, Webhooks.
+* **Bancos de Dados & Engenharia:** MS SQL Server, Sybase, Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash, Docker, DR/BCP.
+
+---
+
+## FORMAÇÃO ACADÊMICA & CREDENCIAIS
+**Bacharelado em Ciência da Computação** — Universidade Estácio de Sá (Estácio) | 2023 – Nov 2026 (Concluído)
+**Tecnólogo em Jogos Digitais & Arquitetura de Software** — Universidade Cruzeiro do Sul (UNICSUL) | 2013 – 2014 (WES: Canadian Two-Year Post-Secondary Diploma)
+
+---
+
+## CERTIFICAÇÕES & CURSOS ESPECIALIZADOS
+* **Certificação Especialista Linux** — 4Linux
+* **Redes & Infraestrutura** — Impacta Tecnologia · **Hardware** — SENAI
+* **Telecomunicações Críticas & CTI** — Avaya (Nice Perform) & ddCom Systems
+* **SQL Tuning (MSSQL/Oracle)** · **GoF & Clean Architecture em C#** · **GitFlow & CI**
+* **Extensão Unity 3D** — PUC-SP (48h, 2016)
+
+---
+
+## IDIOMAS
+${getLanguagesSummary('PT')}
+`;
+  }
+
+  if (lang === 'ES') {
+    return `# THALES EVERARDO ALBUQUERQUE REIS
+**${getProfileTitle('ES')}**
+${getProfileLocation('ES')}
+Email: ${contactEmail} | Teléfono: ${contactPhone}
+LinkedIn: [linkedin.com/in/thaleseverardo](https://linkedin.com/in/thaleseverardo) | GitHub: [github.com/thaleseverardo](https://github.com/thaleseverardo) | Portafolio: [thaleseverardo.github.io/thales-everardo-cv](https://thaleseverardo.github.io/thales-everardo-cv)
+
+---
+
+## RESUMEN PROFESIONAL
+
+${getProfileSummary('ES')}
+
+---
+
+## EXPERIENCIA PROFESIONAL
+
+**Nexa Platform — Ingeniero Líder de Soluciones e Integración**
+Feb 2024 – Actualidad | São Paulo, Brasil (Remoto)
+* Realizó soporte y troubleshooting de una **plataforma multi-tenant de integración** con webhooks en tiempo real, APIs REST seguras y widget cliente JavaScript embebible.
+* Analizó logs JSON estructurados y **AWS CloudWatch** mediante **correlación trace_id** para aislar errores de integración de socios y guiar a desarrolladores externos.
+* Validó payloads API, webhooks (**HMAC-SHA256**) y credenciales **AWS KMS (AES-256-GCM)** con **Postman y curl**.
+* **Tecnologías:** REST APIs, AWS KMS, AWS CloudWatch, trace_id Logging, Webhooks, Postman, curl, TypeScript, Node.js, React
+
+**Summerhill Market — Líder de TI y DBA Fundador**
+Jul 2020 – Feb 2024 | Toronto, ON, Canadá
+*Progresión de Carrera: Promovido desde Operaciones de Tienda (DBA Fundador → Líder de TI: Desarrollador, DBA y Becario de TI)*
+* **Construyó el área de TI desde cero** y lideró equipo multidisciplinario en **5 tiendas (500k+ transacciones/mes, 30k SKUs)** con SOPs y runbooks para personal no técnico.
+* Gestionó triaje, enrutamiento y SLA en **Jira y Asana**; **APIs REST con POS distribuidos** (WAN/offline failover), GS1, etiquetas electrónicas, **replicación MS SQL Server/Sybase** y **DR/BCP (1 mes restaurado en 24h)**.
+* Aisló fallos multicapa en redes, **Firewalls, VPNs**, hardware/periféricos y APIs con **Wireshark, Postman, curl** y SQL/scripting.
+* **Tecnologías:** Jira, Asana, Distributed POS & Peripherals, Electronic Shelf Tags, GS1 Workflows, REST APIs, Firewalls, VPNs, Wireshark, MS SQL Server, Sybase, Postman, curl, SQL, Scripting, DR/BCP
+
+**Altitude Software & Grupo Ultra — Analista Desarrollador y Desarrollador de Software**
+Ene 2017 – Jun 2019 | São Paulo, Brasil (Contrato)
+* **Recuperó 11 Terabytes de disco** en bases de producción al **99% de capacidad** sin inactividad y con **cero fallos de rollback transaccional**.
+* Archivó y depuró por lotes con rollback seguro; **refactorizó consultas no-SARGable** y **reconstruyó índices agrupados**.
+* **Tecnologías:** Jira, MS SQL Server, Sybase, Oracle DB, T-SQL Tuning, Index Defragmentation, C#, .NET Framework
+
+**Atento — Especialista de Soporte Tier-3 (CTI y Telecom)**
+Oct 2007 – Dic 2016 | São Paulo, Brasil
+*Progresión: Analista (2007) → Ing. I (2011) → Ing. II (2014) → Ing. III (2015–2016) → Coordinador Técnico Interino*
+* Gestionó **incidentes Tier-3** en CTI, IVR, **Avaya** y **Nice Perform** para **40.000+ estaciones (99,98% uptime, SLAs <1h, US$ 500k+ ahorrados)** con informes RCA formales.
+* Automatizó correcciones (**-99,8% tiempo de reportes**; **auditorías de 1 semana a 10s**) y gestionó parches con fabricantes.
+* Operó **flujos ITSM** con **aislamiento basado en evidencias** entre Dev, Redes, Firewalls, Windows/Linux, Active Directory, BD o proveedores.
+* **Tecnologías:** Enterprise ITSM / Ticketing Workflows, Tier-3 Support, CTI / IVR / Dialers (Avaya, Nice Perform), Active Directory, TCP/IP & Routing, SIP / VoIP, Windows & Linux OS, Firewalls, Bash / Batch Scripting, T-SQL Automation, RCA Reports
+
+---
+
+## COMPETENCIAS TÉCNICAS
+* **Liderazgo de Soporte e ITSM:** Tier-2/Tier-3, Triaje, RCA, SLA (<1h), SOPs, Mentoría, Jira, Asana, Enterprise ITSM.
+* **Hardware, Periféricos y Redes:** TCP/IP, LAN/WAN, Firewalls, VPNs, Wireshark, Windows/Linux, Active Directory, POS, GS1, CTI/IVR/SIP & VoIP.
+* **APIs, Cloud y Observabilidad:** RESTful APIs, Postman, curl, AWS (CloudWatch, KMS, API Gateway, Lambda), trace_id, Webhooks.
+* **Bases de Datos e Ingeniería:** MS SQL Server, Sybase, Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash, Docker, DR/BCP.
+
+---
+
+## EDUCACIÓN Y CREDENCIALES
+**Grado en Ciencias de la Computación** — Universidade Estácio de Sá (Estácio) | 2023 – Nov 2026 (Graduado)
+**Tecnólogo en Desarrollo de Juegos y Arquitectura de Software** — Universidade Cruzeiro do Sul (UNICSUL) | 2013 – 2014 (WES: Canadian Two-Year Post-Secondary Diploma)
+
+---
+
+## CERTIFICACIONES Y CURSOS ESPECIALIZADOS
+* **Especialista Linux** — 4Linux · **Redes** — Impacta Tecnologia · **Hardware** — SENAI · **CTI** — Avaya (Nice Perform) & ddCom Systems
+* **SQL Tuning (MSSQL/Oracle)** · **GoF & Clean Architecture in C#** · **GitFlow & CI** · **Unity 3D** — PUC-SP (48h, 2016)
+
+---
+
+## IDIOMAS
+${getLanguagesSummary('ES')}
+`;
+  }
+
+  if (lang === 'FR') {
+    return `# THALES EVERARDO ALBUQUERQUE REIS
+**${getProfileTitle('FR')}**
+${getProfileLocation('FR')}
+Email: ${contactEmail} | Téléphone: ${contactPhone}
+LinkedIn: [linkedin.com/in/thaleseverardo](https://linkedin.com/in/thaleseverardo) | GitHub: [github.com/thaleseverardo](https://github.com/thaleseverardo) | Portfolio: [thaleseverardo.github.io/thales-everardo-cv](https://thaleseverardo.github.io/thales-everardo-cv)
+
+---
+
+## RÉSUMÉ PROFESSIONNEL
+
+${getProfileSummary('FR')}
+
+---
+
+## EXPÉRIENCE PROFESSIONNELLE
+
+**Nexa Platform — Ingénieur Principal Solutions & Intégration**
+Fév 2024 – Présent | São Paulo, Brésil (Télétravail)
+* Support et diagnostic d'une **plateforme multi-tenant** (webhooks temps réel, APIs REST sécurisées, widget JS intégrable).
+* Analyse de logs JSON et **AWS CloudWatch** via **corrélation trace_id** pour isoler les erreurs partenaires.
+* Validation de payloads API, webhooks (**HMAC-SHA256**) et **AWS KMS (AES-256-GCM)** avec **Postman et curl**.
+* **Technologies:** REST APIs, AWS KMS, AWS CloudWatch, trace_id Logging, Webhooks, Postman, curl, TypeScript, Node.js, React
+
+**Summerhill Market — Responsable IT & DBA Fondateur**
+Juil 2020 – Fév 2024 | Toronto, ON, Canada
+*Progression : DBA Fondateur → Responsable IT (Développeur, DBA & Stagiaire IT)*
+* **Créé la fonction IT de zéro** sur **5 magasins (500k+ transactions/mois, 30k SKUs)** avec SOP et runbooks pour personnel non technique.
+* Triage, routage et SLA sous **Jira et Asana** ; **APIs REST / POS distribués** (bascule WAN/hors-ligne), GS1, étiquettes électroniques, **réplication MS SQL Server/Sybase** et **DR/BCP (1 mois restauré en 24h)**.
+* Isolation de pannes multicouches (réseaux, **Pare-feux, VPN**, matériel, APIs) avec **Wireshark, Postman, curl** et SQL/scripts.
+* **Technologies:** Jira, Asana, Distributed POS & Peripherals, Electronic Shelf Tags, GS1 Workflows, REST APIs, Firewalls, VPNs, Wireshark, MS SQL Server, Sybase, Postman, curl, SQL, Scripting, DR/BCP
+
+**Altitude Software & Grupo Ultra — Analyste Développeur & Développeur Logiciel**
+Jan 2017 – Juin 2019 | São Paulo, Brésil (Contrat)
+* **Récupéré 11 To d'espace disque** sur des bases saturées à **99%** sans arrêt et avec **zéro échec de rollback**.
+* Archivage/purge par lots avec rollback garanti ; **refactorisation non-SARGable** et **reconstruction d'index clusterisés**.
+* **Technologies:** Jira, MS SQL Server, Sybase, Oracle DB, T-SQL Tuning, Index Defragmentation, C#, .NET Framework
+
+**Atento — Spécialiste Support Tier-3 (CTI & Télécoms)**
+Oct 2007 – Déc 2016 | São Paulo, Brésil
+*Progression : Analyste (2007) → Ing. I (2011) → Ing. II (2014) → Ing. III (2015–2016) → Coordinateur Technique par intérim*
+* Piloté les **incidents Tier-3** sur CTI, IVR, **Avaya** et **Nice Perform** pour **40 000+ postes (99,98% disponibilité, SLA <1h, 500k+ $US économisés)** avec rapports RCA formels.
+* Automatisation (**-99,8% temps de reporting** ; **audits d'1 semaine à 10s**) et suivi de correctifs éditeurs.
+* **Workflows ITSM** avec **isolation basée sur les preuves** (Dev, Réseaux, Pare-feux, Windows/Linux, AD, BD, fournisseurs).
+* **Technologies:** Enterprise ITSM / Ticketing Workflows, Tier-3 Support, CTI / IVR / Dialers (Avaya, Nice Perform), Active Directory, TCP/IP & Routing, SIP / VoIP, Windows & Linux OS, Firewalls, Bash / Batch Scripting, T-SQL Automation, RCA Reports
+
+---
+
+## COMPÉTENCES TECHNIQUES
+* **Leadership Support & ITSM:** Tier-2/Tier-3, Triage, RCA, SLA (<1h), SOP, Mentorat, Jira, Asana, Enterprise ITSM.
+* **Matériel, Périphériques & Réseaux:** TCP/IP, LAN/WAN, Pare-feux, VPN, Wireshark, Windows/Linux, Active Directory, POS, GS1, CTI/IVR/SIP & VoIP.
+* **APIs, Cloud & Observabilité:** RESTful APIs, Postman, curl, AWS (CloudWatch, KMS, API Gateway, Lambda), trace_id, Webhooks.
+* **Bases de Données & Ingénierie:** MS SQL Server, Sybase, Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash, Docker, DR/BCP.
+
+---
+
+## FORMATION & DIPLÔMES
+**Licence (B.Sc.) en Informatique** — Universidade Estácio de Sá (Estácio) | 2023 – Nov 2026 (Diplômé)
+**Diplôme Technologique en Développement de Jeux & Architecture Logicielle** — Universidade Cruzeiro do Sul (UNICSUL) | 2013 – 2014 (WES: Canadian Two-Year Post-Secondary Diploma)
+
+---
+
+## CERTIFICATIONS & FORMATIONS SPÉCIALISÉES
+* **Spécialiste Linux** — 4Linux · **Réseaux** — Impacta Tecnologia · **Matériel** — SENAI · **CTI** — Avaya (Nice Perform) & ddCom Systems
+* **SQL Tuning (MSSQL/Oracle)** · **GoF & Clean Architecture in C#** · **GitFlow & CI** · **Unity 3D** — PUC-SP (48h, 2016)
+
+---
+
+## LANGUES
+${getLanguagesSummary('FR')}
 `;
   }
 

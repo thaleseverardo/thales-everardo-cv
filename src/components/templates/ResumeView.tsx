@@ -34,8 +34,6 @@ import {
   getProfileLocation,
   getProfileSummary,
   generateMarkdownResume,
-  getLanguagesSummary,
-  getLanguagesLabel,
 } from '../../utils/resumeGenerator';
 import { generateVectorResumePdf, PdfResumePayload } from '../../utils/pdfResumeGenerator';
 
@@ -122,401 +120,430 @@ export const ResumeView: React.FC<ResumeViewProps> = ({
   type ResumeDisplayNode = ArchitectureNode & { bullets?: string[] };
 
   const getProfessionalNodes = (): ResumeDisplayNode[] => {
-    const filteredNodes = CURRICULUM_NODES.filter((node) => {
-      const id = node.id.toLowerCase();
-      const comp = node.company.toLowerCase();
-      const role = node.role.toLowerCase();
-      return !(
-        id.includes('academic') ||
-        id.includes('foundation') ||
-        comp.includes('cruzeiro') ||
-        comp.includes('university') ||
-        comp.includes('estácio') ||
-        comp.includes('senai') ||
-        role.includes('game developer & computer scientist') ||
-        role.includes('desenvolvedor de jogos & cientista')
-      );
-    }).sort((a, b) => parsePeriodEndScore(b.period) - parsePeriodEndScore(a.period));
-
-    const summerhillNodes = filteredNodes.filter((n) => n.company.toLowerCase().includes('summerhill'));
-    const nonSummerhillNodes = filteredNodes.filter((n) => !n.company.toLowerCase().includes('summerhill'));
-
-    let consolidatedSummerhillNode: ResumeDisplayNode | null = null;
-    if (summerhillNodes.length > 0) {
-      const baseNode = summerhillNodes[0];
-      const progressionText =
-        language === 'PT'
-          ? 'Progressão de Carreira: Liderança Operacional (2020/21) ➔ DBA & Dados (2021/23) ➔ Gerente de Sistemas de TI & Soluções (2023/24)'
-          : language === 'FR'
-          ? 'Progression : Responsable Opérations (2020/21) ➔ DBA & Données (2021/23) ➔ Responsable Systèmes IT & Solutions (2023/24)'
-          : language === 'ES'
-          ? 'Progresión: Liderazgo Operacional (2020/21) ➔ DBA y Datos (2021/23) ➔ Gerente de Sistemas de TI y Soluciones (2023/24)'
-          : 'Career Progression: Promoted from Store Operations to establish the IT department from scratch (Founding DBA -> IT Lead: Developer, DBA & IT Intern)';
-
-      const unifiedRole =
-        language === 'PT'
-          ? 'Gerente de Sistemas de TI, Engenheiro de Soluções & DBA'
-          : language === 'FR'
-          ? 'Responsable des Systèmes IT, Ingénieur Solutions & Lead DBA'
-          : language === 'ES'
-          ? 'Gerente de Sistemas de TI, Ingeniero de Soluciones y DBA'
-          : 'IT Lead & Founding DBA';
-
-      const unifiedROI =
-        language === 'PT'
-          ? 'Unificou a governança tecnológica de 5 lojas físicas para +500.000 transações/mês (30.000 SKUs) e reduziu descarte de insumos em 70% com +50% de produtividade fabril.'
-          : language === 'FR'
-          ? 'Gouvernance technologique et données unifiée sur 5 magasins physiques (+500 000 transactions/mois et 30 000 SKUs) et réduction de 70% du gaspillage avec +50% de productivité.'
-          : language === 'ES'
-          ? 'Gobernanza tecnológica y de datos unificada en 5 tiendas físicas (+500.000 transacciones/mes y 30.000 SKUs), reduciendo el descarte en un 70% con +50% de productividad.'
-          : '**Built the IT function from scratch** and led a multidisciplinary team (Developer, DBA, IT Intern) across **5 stores (500k+ monthly transactions, 30k SKUs)**, onboarding and mentoring staff while creating troubleshooting SOPs and runbooks for non-technical store personnel.';
-
-      const unifiedFeat =
-        language === 'PT'
-          ? 'Implementou plano de Disaster Recovery (DR/BCP) com recuperação de dados críticos em 24h, eliminou retrabalho em 30k SKUs via catálogo GS1 em tempo real e aplicou Teoria das Filas à produção.'
-          : language === 'FR'
-          ? "Mise en œuvre d'un plan de reprise après sinistre (DR/BCP) restaurant les données en 24h, synchronisation POS/ERP en temps réel (standard GS1) et application de la Théorie des files d'attente."
-          : language === 'ES'
-          ? 'Implementó plan de Disaster Recovery (DR/BCP) recuperando datos críticos en 24h, logró sincronización GS1/POS en tiempo real en 30.000 SKUs y aplicó Teoría de Colas a la producción.'
-          : 'Handled ticket intake, triage, routing, and SLA tracking in **Jira and Asana**; supported and troubleshot real-time **REST APIs with distributed POS** (including WAN/offline failover resilience), GS1 workflows, and electronic shelf tags, engineered **MS SQL Server and Sybase mirroring**, and executed **DR/BCP restoring 1 month of data within 24 hours**.';
-
-      const unifiedSolution =
-        language === 'PT'
-          ? 'Desenvolveu microsserviços e APIs RESTful em C#/.NET conectando o padrão GS1 ao ERP com tolerância a falhas, modelou rotinas ETL e aplicou cadência Just-in-Time com previsão de demanda.'
-          : language === 'FR'
-          ? "Développement de microservices et APIs RESTful en C#/.NET reliant le standard GS1 à l'ERP avec haute résilience, optimisation ETL et flux Just-in-Time."
-          : language === 'ES'
-          ? 'Desarrolló microservicios y APIs RESTful en C#/.NET conectando el estándar GS1 al ERP con tolerancia a fallos, optimizó ETL y aplicó cadencia Just-in-Time.'
-          : 'Isolated multi-layer production faults across physical/logical networks, **Firewalls, VPNs**, on-site hardware/peripherals, and APIs using **Wireshark, Postman, curl**, and SQL/scripting for log processing.';
-
-      const unifiedTechs =
-        language === 'EN'
-          ? ['Jira', 'Asana', 'Distributed POS & Peripherals', 'Electronic Shelf Tags', 'GS1 Workflows', 'REST APIs', 'Firewalls', 'VPNs', 'Wireshark', 'MS SQL Server', 'Sybase', 'Postman', 'curl', 'SQL', 'Scripting', 'DR/BCP']
-          : Array.from(new Set(summerhillNodes.flatMap((n) => n.technologies)));
-
-      consolidatedSummerhillNode = {
-        ...baseNode,
-        id: 'summerhill-consolidated-node',
-        role: unifiedRole,
-        company: 'Summerhill Market',
-        period: 'Jul 2020 – Feb 2024',
-        location: 'Toronto, ON, Canada',
-        technologies: unifiedTechs,
-        careerProgression: progressionText,
-        businessValue: unifiedROI,
-        engineeringFeat: unifiedFeat,
-        architecturalSolution: unifiedSolution,
-        bullets: language === 'EN' ? [unifiedROI, unifiedFeat, unifiedSolution] : undefined,
-      };
-    }
-
-    const atentoNodes = nonSummerhillNodes.filter((n) => n.company.toLowerCase().includes('atento'));
-    const nonAtentoNodes = nonSummerhillNodes.filter((n) => !n.company.toLowerCase().includes('atento'));
-
-    let consolidatedAtentoNode: ResumeDisplayNode | null = null;
-    if (atentoNodes.length > 0) {
-      const baseNode = atentoNodes[0];
-      const progressionText =
-        language === 'PT'
-          ? 'Progressão de Carreira: Analista de Suporte (2007/08) ➔ Eng. de Suporte I (2011) ➔ Eng. de Suporte II (2014) ➔ Eng. de Suporte III (2015/16) ➔ Coordenação Técnica Interina'
-          : language === 'FR'
-          ? 'Progression : Analyste Support (2007/08) ➔ Ing. Support I (2011) ➔ Ing. Support II (2014) ➔ Ing. Support III (2015/16) ➔ Coordination Technique par intérim'
-          : language === 'ES'
-          ? 'Progresión: Analista de Soporte (2007/08) ➔ Ing. de Soporte I (2011) ➔ Ing. de Soporte II (2014) ➔ Ing. de Soporte III (2015/16) ➔ Coordinación Técnica Interina'
-          : 'Career Progression: Support Analyst (2007) -> Support Eng. I (2011) -> Support Eng. II (2014) -> Support Eng. III (2015–2016) -> Acting Technical Coordinator';
-
-      const unifiedRole =
-        language === 'PT'
-          ? 'Engenheiro de Suporte Técnico III (Telecomunicações, CTI & Automação)'
-          : language === 'FR'
-          ? 'Ingénieur Support Technique III (Télécoms, CTI & Automatisation)'
-          : language === 'ES'
-          ? 'Ingeniero de Soporte Técnico III (Telecomunicaciones, CTI y Automatización)'
-          : 'Tier-3 Support Specialist (CTI & Telecom)';
-
-      const unifiedROI =
-        language === 'PT'
-          ? 'Garantia de 99,98% de disponibilidade operacional para +40.000 PAs (economia de US$ 500k+ em multas) e redução de 99,8% no tempo de processamento de relatórios gerenciais (de 7 dias para 20 minutos).'
-          : language === 'FR'
-          ? "Garantie de 99,98% de disponibilité opérationnelle pour +40 000 postes (+500k$ d'économies) et réduction de 99,8% du temps de traitement des rapports (de 7 jours à 20 minutes)."
-          : language === 'ES'
-          ? 'Garantizó el 99,98% de disponibilidad operativa para más de 40.000 puestos (ahorro de US$ 500k+) y reducción del 99,8% en el tiempo de procesamiento de informes (de 7 días a 20 minutos).'
-          : 'Owned **Tier-3 incidents end-to-end** across CTI, IVR, predictive dialers (**Avaya**), and voice/screen recorders (**Nice Perform**) for **40,000+ workstations (99.98% uptime, <1-hour SLAs, US$ 500k+ saved)** and authored formal diplomatic client RCA reports for major Brazilian banks and telecoms.';
-
-      const unifiedFeat =
-        language === 'PT'
-          ? 'Projetou pipelines contínuos de ingestão para +100.000 registros diários de voz e desenvolveu esteiras ETL em T-SQL e Shell Script que reduziram auditorias manuais de 1 semana para 10 segundos.'
-          : language === 'FR'
-          ? "Conception de pipelines d'ingestion pour +100 000 enregistrements quotidiens de voix et développement de flux ETL en T-SQL réduisant les audits d'une semaine à 10 secondes."
-          : language === 'ES'
-          ? 'Diseñó pipelines continuos de ingestión para más de 100.000 registros diarios de voz y esteiras ETL en T-SQL que redujeron auditorías de 1 semana a 10 segundos.'
-          : 'Uncovered systemic patterns across 100,000+ daily records to create playbooks, build automated fixes (**-99.8% reporting time**; reducing **audits from 1 week to 10 seconds**), and drive vendor tickets to official patches.';
-
-      const unifiedSolution =
-        language === 'PT'
-          ? 'Gerenciou tráfego massivo de voz e dados em topologias heterogêneas 24/7 (Windows/Linux, LAN/WAN, SIP/VoIP, discadores preditivos e CTI) combinadas a procedures T-SQL otimizadas e automação de banco de dados.'
-          : language === 'FR'
-          ? 'Gestion du trafic massif voix/données 24/7 (Windows/Linux, LAN/WAN, SIP/VoIP, CTI et composeurs prédictifs) combinée à des procédures T-SQL optimisées sans intervention manuelle.'
-          : language === 'ES'
-          ? 'Gestión de tráfico masivo de voz y datos (Windows/Linux, LAN/WAN, SIP/VoIP, CTI y marcadores predictivos) integrada con procedimientos T-SQL optimizados.'
-          : 'Received, created, triaged, routed, and closed Tier-3 incident tickets across **enterprise ITSM ticketing workflows**—enforcing **evidence-based fault isolation** across Dev, Networks (LAN/WAN, SIP/VoIP), Firewalls, Windows/Linux OS, Active Directory, Databases, or external vendors before escalating.';
-
-      const unifiedTechs =
-        language === 'EN'
-          ? ['Enterprise ITSM / Ticketing Workflows', 'Tier-3 Support', 'CTI / IVR / Dialers (Avaya, Nice Perform)', 'Active Directory', 'TCP/IP & Routing', 'SIP / VoIP', 'Windows & Linux OS', 'Firewalls', 'Bash / Batch Scripting', 'T-SQL Automation', 'RCA Reports']
-          : Array.from(new Set(atentoNodes.flatMap((n) => n.technologies)));
-
-      consolidatedAtentoNode = {
-        ...baseNode,
-        id: 'atento-consolidated-node',
-        role: unifiedRole,
-        company: 'Atento',
-        period: 'Oct 2007 – Dec 2016',
-        location: 'São Paulo, Brazil',
-        technologies: unifiedTechs,
-        careerProgression: progressionText,
-        businessValue: unifiedROI,
-        engineeringFeat: unifiedFeat,
-        architecturalSolution: unifiedSolution,
-        bullets: language === 'EN' ? [unifiedROI, unifiedFeat, unifiedSolution] : undefined,
-      };
-    }
-
-    const nexaB1 = 'Troubleshot and supported a **multi-tenant integration platform** spanning real-time partner webhooks, secure REST APIs, and an embeddable JavaScript client widget.';
-    const nexaB2 = 'Analyzed structured JSON logs and **AWS CloudWatch** diagnostics using end-to-end **trace_id request correlation** to isolate partner-side integration errors from platform faults and guide external developers to resolution.';
-    const nexaB3 = 'Validated API payloads, webhook deliveries (**HMAC-SHA256**), and **AWS KMS (AES-256-GCM)** credential flows using **Postman and curl** diagnostic suites to verify partner onboarding and resolve integration tickets.';
+    const baseEmpty = {
+      metricDetails: [],
+      contextProblem: '',
+      engineeringLesson: '',
+      category: 'integration' as const,
+      visualShape: 'GATEWAY_SHIELD' as const,
+      lenses: ['ALL' as const, 'ARCHITECTURE' as const, 'SOFTWARE_ENG' as const],
+      modeVisibility: 'digital' as const,
+      position: { digital: { x: 0, y: 0 }, physical: { x: 0, y: 0 } },
+      connectedTo: [] as string[],
+    };
 
     const nexaNode: ResumeDisplayNode = {
       id: 'nexa-current-node',
       number: '00',
       layer: 'INTEGRATION',
       canvasLabel: 'Nexa Platform',
-      shortTitle: 'Nexa Platform SaaS & API Telemetry',
+      shortTitle: 'Nexa Platform',
       company: 'Nexa Platform',
-      role: language === 'EN' ? 'Lead Solutions & Integration Engineer' : 'Engenheiro Líder de Soluções & Integração',
-      period: language === 'EN' ? 'Feb 2024 – Present' : '02/2024 – Atual',
-      location: language === 'EN' ? 'São Paulo, Brazil (Remote)' : 'São Paulo, Brasil (Remoto)',
+      role:
+        language === 'PT'
+          ? 'Engenheiro Líder de Soluções & Integração'
+          : language === 'ES'
+          ? 'Ingeniero Líder de Soluciones e Integración'
+          : language === 'FR'
+          ? 'Ingénieur Principal Solutions & Intégration'
+          : 'Lead Solutions & Integration Engineer',
+      period: language === 'PT' ? 'Fev 2024 – Atual' : language === 'ES' ? 'Feb 2024 – Actualidad' : language === 'FR' ? 'Fév 2024 – Présent' : 'Feb 2024 – Present',
+      location: language === 'PT' ? 'São Paulo, Brasil (Remoto)' : language === 'ES' ? 'São Paulo, Brasil (Remoto)' : language === 'FR' ? 'São Paulo, Brésil (Télétravail)' : 'São Paulo, Brazil (Remote)',
       metricHighlight: 'trace_id + AWS KMS',
-      businessValue: language === 'EN' ? nexaB1 : 'Desenvolveu plataforma multi-tenant integrando webhooks de parceiros em tempo real, pagamentos e widget SDK embeddable.',
-      metricDetails: [],
-      engineeringFeat: language === 'EN' ? nexaB2 : 'Implementou correlação ponta a ponta com trace_id, logs Pino estruturados em JSON e classificadores de falha de APIs parceiras.',
-      contextProblem: '',
-      architecturalSolution: language === 'EN' ? nexaB3 : 'Construiu segurança criptográfica com AWS KMS Envelope Encryption, validação HMAC-SHA256 e suítes de teste com Postman e curl.',
-      engineeringLesson: '',
-      bullets: language === 'EN' ? [nexaB1, nexaB2, nexaB3] : undefined,
-      technologies:
-        language === 'EN'
-          ? ['REST APIs', 'AWS KMS', 'AWS CloudWatch', 'trace_id Logging', 'Webhooks', 'Postman', 'curl', 'TypeScript', 'Node.js', 'React']
-          : ['REST APIs', 'AWS KMS', 'CloudWatch', 'trace_id Logging', 'Webhooks', 'Postman / curl', 'TypeScript / Node.js', 'React 19', 'PostgreSQL', 'Docker'],
-      category: 'integration',
-      visualShape: 'GATEWAY_SHIELD',
-      lenses: ['ALL', 'ARCHITECTURE', 'SOFTWARE_ENG'],
-      modeVisibility: 'digital',
-      position: { digital: { x: 0, y: 0 }, physical: { x: 0, y: 0 } },
-      connectedTo: [],
+      businessValue: '',
+      engineeringFeat: '',
+      architecturalSolution: '',
+      bullets:
+        language === 'PT'
+          ? [
+              'Realizou suporte e troubleshooting de uma **plataforma multi-tenant de integração** abrangendo webhooks de parceiros em tempo real, APIs REST seguras e widget cliente JavaScript incorporável.',
+              'Analisou logs JSON estruturados e diagnósticos no **AWS CloudWatch** usando **correlação ponta a ponta por trace_id** para isolar erros de integração do lado do parceiro de falhas da plataforma e guiar desenvolvedores externos até a solução.',
+              'Validou payloads de API, entregas de webhooks (**HMAC-SHA256**) e fluxos de credenciais com **AWS KMS (AES-256-GCM)** utilizando suítes diagnósticas em **Postman e curl** para homologar parceiros e resolver chamados de integração.',
+            ]
+          : language === 'ES'
+          ? [
+              'Realizó soporte y troubleshooting de una **plataforma multi-tenant de integración** con webhooks de socios en tiempo real, APIs REST seguras y un widget cliente JavaScript embebible.',
+              'Analizó logs JSON estructurados y diagnósticos en **AWS CloudWatch** mediante **correlación extremo a extremo con trace_id** para aislar errores de integración de socios de fallos de la plataforma y guiar a desarrolladores externos hacia la solución.',
+              'Validó payloads de API, entregas de webhooks (**HMAC-SHA256**) y flujos de credenciales con **AWS KMS (AES-256-GCM)** mediante suites diagnósticas en **Postman y curl** para verificar onboarding de socios y resolver tickets de integración.',
+            ]
+          : language === 'FR'
+          ? [
+              "Assuré le support et le diagnostic d'une **plateforme d'intégration multi-tenant** couvrant des webhooks partenaires temps réel, des APIs REST sécurisées et un widget client JavaScript intégrable.",
+              "Analysé des logs JSON structurés et les métriques **AWS CloudWatch** via la **corrélation trace_id bout en bout** pour isoler les erreurs d'intégration partenaires des pannes plateforme et guider les développeurs externes.",
+              "Validé les payloads API, les livraisons webhooks (**HMAC-SHA256**) et les flux d'authentification **AWS KMS (AES-256-GCM)** avec des suites **Postman et curl** afin de valider l'onboarding partenaire et clôturer les tickets.",
+            ]
+          : [
+              'Troubleshot and supported a **multi-tenant integration platform** spanning real-time partner webhooks, secure REST APIs, and an embeddable JavaScript client widget.',
+              'Analyzed structured JSON logs and **AWS CloudWatch** diagnostics using end-to-end **trace_id request correlation** to isolate partner-side integration errors from platform faults and guide external developers to resolution.',
+              'Validated API payloads, webhook deliveries (**HMAC-SHA256**), and **AWS KMS (AES-256-GCM)** credential flows using **Postman and curl** diagnostic suites to verify partner onboarding and resolve integration tickets.',
+            ],
+      technologies: ['REST APIs', 'AWS KMS', 'AWS CloudWatch', 'trace_id Logging', 'Webhooks', 'Postman', 'curl', 'TypeScript', 'Node.js', 'React'],
+      ...baseEmpty,
       pt: {
-        shortTitle: 'Nexa Platform SaaS & Telemetria de API',
+        shortTitle: 'Nexa Platform',
         role: 'Engenheiro Líder de Soluções & Integração',
         canvasLabel: 'Nexa Platform',
         metricHighlight: 'trace_id + AWS KMS',
-        businessValue: 'Desenvolveu plataforma multi-tenant integrando webhooks de parceiros em tempo real, pagamentos e widget SDK embeddable.',
-        engineeringFeat: 'Implementou correlação ponta a ponta com trace_id, logs Pino estruturados em JSON e classificadores de falha de APIs parceiras.',
+        businessValue: '',
+        engineeringFeat: '',
         contextProblem: '',
-        architecturalSolution: 'Construiu segurança criptográfica com AWS KMS Envelope Encryption, validação HMAC-SHA256 e suítes de teste com Postman e curl.',
+        architecturalSolution: '',
         engineeringLesson: '',
         metricDetails: [],
       },
     };
 
-    const middleNodes: ResumeDisplayNode[] = nonAtentoNodes
-      .filter((n) => !n.company.toLowerCase().includes('magalu') && !n.company.toLowerCase().includes('nexa'))
-      .map((n) => {
-        if (language === 'EN' && (n.company.toLowerCase().includes('altitude') || n.company.toLowerCase().includes('ultra'))) {
-          const b1 = '**Reclaimed 11 Terabytes of disk space** on production databases at **99% storage capacity** without buying expensive storage arrays or causing a minute of downtime—safely purging unindexed legacy data from high-availability production clusters with **zero transactional rollback failures**.';
-          const b2 = 'Formulated an audited chunk-wise archival and purge strategy with transactional rollback safeguards; reverse-engineered legacy e-commerce database engines, **refactored non-SARGable queries**, and **rebuilt clustered index strategies**.';
-          return {
-            ...n,
-            company: 'Altitude Software & Grupo Ultra',
-            role: 'Analyst Developer & Software Developer',
-            period: 'Jan 2017 – Jun 2019',
-            location: 'São Paulo, Brazil (Contract)',
-            businessValue: b1,
-            engineeringFeat: b2,
-            architecturalSolution: b2,
-            bullets: [b1, b2],
-            technologies: ['Jira', 'MS SQL Server', 'Sybase', 'Oracle DB', 'T-SQL Tuning', 'Index Defragmentation', 'C#', '.NET Framework'],
-          };
-        }
-        return n;
-      });
+    const summerhillNode: ResumeDisplayNode = {
+      id: 'summerhill-consolidated-node',
+      number: '01',
+      layer: 'OPERATIONS',
+      canvasLabel: 'Summerhill Market',
+      shortTitle: 'Summerhill Market',
+      company: 'Summerhill Market',
+      role:
+        language === 'PT'
+          ? 'Líder de TI & DBA Fundador'
+          : language === 'ES'
+          ? 'Líder de TI y DBA Fundador'
+          : language === 'FR'
+          ? 'Responsable IT & DBA Fondateur'
+          : 'IT Lead & Founding DBA',
+      period: language === 'PT' ? 'Jul 2020 – Fev 2024' : language === 'ES' ? 'Jul 2020 – Feb 2024' : language === 'FR' ? 'Juil 2020 – Fév 2024' : 'Jul 2020 – Feb 2024',
+      location: language === 'PT' ? 'Toronto, ON, Canadá' : language === 'ES' ? 'Toronto, ON, Canadá' : 'Toronto, ON, Canada',
+      careerProgression:
+        language === 'PT'
+          ? 'Progressão de Carreira: Promovido de Operações de Loja para estruturar o departamento de TI do zero (DBA Fundador -> Líder de TI: Desenvolvedor, DBA & Estagiário de TI)'
+          : language === 'ES'
+          ? 'Progresión de Carrera: Promovido desde Operaciones de Tienda para crear el departamento de TI desde cero (DBA Fundador -> Líder de TI: Desarrollador, DBA y Becario de TI)'
+          : language === 'FR'
+          ? 'Progression : Promu depuis les Opérations Magasin pour créer le département IT de zéro (DBA Fondateur -> Responsable IT : Développeur, DBA & Stagiaire IT)'
+          : 'Career Progression: Promoted from Store Operations to establish the IT department from scratch (Founding DBA -> IT Lead: Developer, DBA & IT Intern)',
+      metricHighlight: '5 Stores · 500k+ tx/mo',
+      businessValue: '',
+      engineeringFeat: '',
+      architecturalSolution: '',
+      bullets:
+        language === 'PT'
+          ? [
+              '**Estruturou a área de TI do zero** e liderou uma equipe multidisciplinar (Desenvolvedor, DBA, Estagiário de TI) em **5 lojas (500 mil+ transações/mês, 30 mil SKUs)**, conduzindo onboarding, mentoria e criação de SOPs e runbooks de troubleshooting para equipes não técnicas.',
+              'Conduziu triagem, roteamento e controle de SLA de chamados no **Jira e Asana**; suportou e depurou **APIs REST em tempo real com PDVs distribuídos** (incluindo resiliência WAN/failover offline), fluxos GS1 e etiquetas eletrônicas, arquitetou **espelhamento MS SQL Server e Sybase** e executou **DR/BCP restaurando 1 mês de dados em 24 horas**.',
+              'Isolou falhas multicamadas em produção entre redes físicas/lógicas, **Firewalls, VPNs**, hardware/periféricos locais e APIs utilizando **Wireshark, Postman, curl** e SQL/scripts para processamento de logs.',
+            ]
+          : language === 'ES'
+          ? [
+              '**Construyó el área de TI desde cero** y lideró un equipo multidisciplinario (Desarrollador, DBA, Becario de TI) en **5 tiendas (500k+ transacciones mensuales, 30k SKUs)**, realizando onboarding, mentoría y creación de SOPs y runbooks de troubleshooting para personal no técnico.',
+              'Gestionó recepción, triaje, enrutamiento y seguimiento de SLA de tickets en **Jira y Asana**; soportó y depuró **APIs REST en tiempo real con POS distribuidos** (incluyendo resiliencia WAN/failover offline), flujos GS1 y etiquetas electrónicas, diseñó **replicación MS SQL Server y Sybase** y ejecutó **DR/BCP restaurando 1 mes de datos en 24 horas**.',
+              'Aisló fallos multicapa en producción entre redes físicas/lógicas, **Firewalls, VPNs**, hardware/periféricos locales y APIs con **Wireshark, Postman, curl** y SQL/scripting para procesamiento de logs.',
+            ]
+          : language === 'FR'
+          ? [
+              '**Créé la fonction IT de zéro** et encadré une équipe pluridisciplinaire (Développeur, DBA, Stagiaire IT) sur **5 magasins (500k+ transactions/mois, 30k SKUs)**, avec onboarding, mentorat et SOP/runbooks pour le personnel non technique.',
+              'Géré la réception, le triage, le routage et le suivi SLA des tickets sous **Jira et Asana** ; supporté des **APIs REST temps réel avec POS distribués** (résilience WAN/bascule hors-ligne), flux GS1 et étiquettes électroniques, conçu la **réplication MS SQL Server et Sybase** et exécuté un **DR/BCP restaurant 1 mois de données en 24 heures**.',
+              "Isolé des pannes multicouches en production entre réseaux physiques/logiques, **Pare-feux, VPN**, matériel sur site et APIs à l'aide de **Wireshark, Postman, curl** et SQL/scripts d'analyse de logs.",
+            ]
+          : [
+              '**Built the IT function from scratch** and led a multidisciplinary team (Developer, DBA, IT Intern) across **5 stores (500k+ monthly transactions, 30k SKUs)**, onboarding and mentoring staff while creating troubleshooting SOPs and runbooks for non-technical store personnel.',
+              'Handled ticket intake, triage, routing, and SLA tracking in **Jira and Asana**; supported and troubleshot real-time **REST APIs with distributed POS** (including WAN/offline failover resilience), GS1 workflows, and electronic shelf tags, engineered **MS SQL Server and Sybase mirroring**, and executed **DR/BCP restoring 1 month of data within 24 hours**.',
+              'Isolated multi-layer production faults across physical/logical networks, **Firewalls, VPNs**, on-site hardware/peripherals, and APIs using **Wireshark, Postman, curl**, and SQL/scripting for log processing.',
+            ],
+      technologies: ['Jira', 'Asana', 'Distributed POS & Peripherals', 'Electronic Shelf Tags', 'GS1 Workflows', 'REST APIs', 'Firewalls', 'VPNs', 'Wireshark', 'MS SQL Server', 'Sybase', 'Postman', 'curl', 'SQL', 'Scripting', 'DR/BCP'],
+      ...baseEmpty,
+      pt: {
+        shortTitle: 'Summerhill Market',
+        role: 'Líder de TI & DBA Fundador',
+        canvasLabel: 'Summerhill Market',
+        metricHighlight: '5 Lojas · 500k+ tx/mês',
+        businessValue: '',
+        engineeringFeat: '',
+        contextProblem: '',
+        architecturalSolution: '',
+        engineeringLesson: '',
+        metricDetails: [],
+      },
+    };
 
-    return [
-      nexaNode,
-      ...(consolidatedSummerhillNode ? [consolidatedSummerhillNode] : []),
-      ...middleNodes,
-      ...(consolidatedAtentoNode ? [consolidatedAtentoNode] : []),
-    ];
+    const altitudeNode: ResumeDisplayNode = {
+      id: 'altitude-ultra-node',
+      number: '02',
+      layer: 'DATABASE',
+      canvasLabel: 'Altitude & Grupo Ultra',
+      shortTitle: 'Altitude Software & Grupo Ultra',
+      company: 'Altitude Software & Grupo Ultra',
+      role:
+        language === 'PT'
+          ? 'Analista Desenvolvedor & Desenvolvedor de Software'
+          : language === 'ES'
+          ? 'Analista Desarrollador y Desarrollador de Software'
+          : language === 'FR'
+          ? 'Analyste Développeur & Développeur Logiciel'
+          : 'Analyst Developer & Software Developer',
+      period: language === 'PT' ? 'Jan 2017 – Jun 2019' : language === 'ES' ? 'Ene 2017 – Jun 2019' : language === 'FR' ? 'Jan 2017 – Juin 2019' : 'Jan 2017 – Jun 2019',
+      location: language === 'PT' ? 'São Paulo, Brasil (Contrato)' : language === 'ES' ? 'São Paulo, Brasil (Contrato)' : language === 'FR' ? 'São Paulo, Brésil (Contrat)' : 'São Paulo, Brazil (Contract)',
+      metricHighlight: '11 TB Reclaimed · 0 Downtime',
+      businessValue: '',
+      engineeringFeat: '',
+      architecturalSolution: '',
+      bullets:
+        language === 'PT'
+          ? [
+              '**Recuperou 11 Terabytes de espaço em disco** em bancos de produção operando a **99% de capacidade** sem aquisição emergencial de storage e sem um minuto de downtime—expurgando dados legados desindexados de clusters de alta disponibilidade com **zero falhas de rollback transacional**.',
+              'Formulou estratégia auditada de arquivamento e expurgo em lotes com salvaguardas de rollback transacional; realizou engenharia reversa de bancos legados de e-commerce, **refatorou consultas não-SARGable** e **reconstruiu estratégias de índices clusterizados**.',
+            ]
+          : language === 'ES'
+          ? [
+              '**Recuperó 11 Terabytes de espacio en disco** en bases de producción al **99% de capacidad** sin comprar hardware adicional ni causar un minuto de inactividad—depurando datos legados no indexados de clústeres de alta disponibilidad con **cero fallos de rollback transaccional**.',
+              'Formuló una estrategia auditada de archivado y purga por lotes con garantías de rollback transaccional; realizó ingeniería inversa de motores legados de e-commerce, **refactorizó consultas no-SARGable** y **reconstruyó estrategias de índices agrupados**.',
+            ]
+          : language === 'FR'
+          ? [
+              "**Récupéré 11 To d'espace disque** sur des bases de production saturées à **99% de capacité** sans achat matériel ni interruption de service—en purgeant des données historiques non indexées sur des clusters haute disponibilité avec **zéro échec de rollback transactionnel**.",
+              "Défini une stratégie auditée d'archivage et de purge par lots avec garanties de rollback ; rétro-ingénierie de moteurs e-commerce existants, **refactorisation de requêtes non-SARGable** et **reconstruction d'index clusterisés**.",
+            ]
+          : [
+              '**Reclaimed 11 Terabytes of disk space** on production databases at **99% storage capacity** without buying expensive storage arrays or causing a minute of downtime—safely purging unindexed legacy data from high-availability production clusters with **zero transactional rollback failures**.',
+              'Formulated an audited chunk-wise archival and purge strategy with transactional rollback safeguards; reverse-engineered legacy e-commerce database engines, **refactored non-SARGable queries**, and **rebuilt clustered index strategies**.',
+            ],
+      technologies: ['Jira', 'MS SQL Server', 'Sybase', 'Oracle DB', 'T-SQL Tuning', 'Index Defragmentation', 'C#', '.NET Framework'],
+      ...baseEmpty,
+      pt: {
+        shortTitle: 'Altitude Software & Grupo Ultra',
+        role: 'Analista Desenvolvedor & Desenvolvedor de Software',
+        canvasLabel: 'Altitude & Grupo Ultra',
+        metricHighlight: '11 TB Recuperados · 0 Downtime',
+        businessValue: '',
+        engineeringFeat: '',
+        contextProblem: '',
+        architecturalSolution: '',
+        engineeringLesson: '',
+        metricDetails: [],
+      },
+    };
+
+    const atentoNode: ResumeDisplayNode = {
+      id: 'atento-consolidated-node',
+      number: '03',
+      layer: 'TELECOM_CTI',
+      canvasLabel: 'Atento',
+      shortTitle: 'Atento',
+      company: 'Atento',
+      role:
+        language === 'PT'
+          ? 'Especialista de Suporte Tier-3 (CTI & Telecom)'
+          : language === 'ES'
+          ? 'Especialista de Soporte Tier-3 (CTI y Telecom)'
+          : language === 'FR'
+          ? 'Spécialiste Support Tier-3 (CTI & Télécoms)'
+          : 'Tier-3 Support Specialist (CTI & Telecom)',
+      period: language === 'PT' ? 'Out 2007 – Dez 2016' : language === 'ES' ? 'Oct 2007 – Dic 2016' : language === 'FR' ? 'Oct 2007 – Déc 2016' : 'Oct 2007 – Dec 2016',
+      location: language === 'PT' ? 'São Paulo, Brasil' : language === 'ES' ? 'São Paulo, Brasil' : language === 'FR' ? 'São Paulo, Brésil' : 'São Paulo, Brazil',
+      careerProgression:
+        language === 'PT'
+          ? 'Progressão de Carreira: Analista de Suporte (2007) -> Eng. de Suporte I (2011) -> Eng. de Suporte II (2014) -> Eng. de Suporte III (2015–2016) -> Coordenador Técnico Interino'
+          : language === 'ES'
+          ? 'Progresión de Carrera: Analista de Soporte (2007) -> Ing. de Soporte I (2011) -> Ing. de Soporte II (2014) -> Ing. de Soporte III (2015–2016) -> Coordinador Técnico Interino'
+          : language === 'FR'
+          ? 'Progression : Analyste Support (2007) -> Ing. Support I (2011) -> Ing. Support II (2014) -> Ing. Support III (2015–2016) -> Coordinateur Technique par intérim'
+          : 'Career Progression: Support Analyst (2007) -> Support Eng. I (2011) -> Support Eng. II (2014) -> Support Eng. III (2015–2016) -> Acting Technical Coordinator',
+      metricHighlight: '99.98% Uptime · <1h SLA',
+      businessValue: '',
+      engineeringFeat: '',
+      architecturalSolution: '',
+      bullets:
+        language === 'PT'
+          ? [
+              'Assumiu **incidentes Tier-3 ponta a ponta** em CTI, URA/IVR, discadores preditivos (**Avaya**) e gravadores de voz/tela (**Nice Perform**) para **40.000+ estações (99,98% uptime, SLAs <1h, economia de US$ 500 mil+)** e redigiu relatórios formais e diplomáticos de RCA para grandes bancos e operadoras brasileiras.',
+              'Identificou padrões sistêmicos em 100.000+ registros diários para criar playbooks, desenvolver correções automatizadas (**-99,8% no tempo de relatórios**; reduzindo **auditorias de 1 semana para 10 segundos**) e conduzir chamados com fabricantes até patches oficiais.',
+              'Recebeu, abriu, triou, roteou e encerrou chamados Tier-3 em **fluxos corporativos de ITSM/ticketing**—aplicando **isolamento de falhas baseado em evidências** entre Dev, Redes (LAN/WAN, SIP/VoIP), Firewalls, SO Windows/Linux, Active Directory, Bancos de Dados ou fornecedores externos antes de escalonar.',
+            ]
+          : language === 'ES'
+          ? [
+              'Gestionó **incidentes Tier-3 extremo a extremo** en CTI, IVR, marcadores predictivos (**Avaya**) y grabadores de voz/pantalla (**Nice Perform**) para **40.000+ estaciones (99,98% uptime, SLAs <1h, US$ 500k+ ahorrados)** y redactó informes formales y diplomáticos de RCA para grandes bancos y operadoras de Brasil.',
+              'Detectó patrones sistémicos en 100.000+ registros diarios para crear playbooks, automatizar correcciones (**-99,8% en tiempo de reportes**; reduciendo **auditorías de 1 semana a 10 segundos**) e impulsar tickets con proveedores hasta parches oficiales.',
+              'Recibió, creó, clasificó, enrutó y cerró tickets Tier-3 en **flujos corporativos ITSM/ticketing**—aplicando **aislamiento de fallos basado en evidencias** entre Dev, Redes (LAN/WAN, SIP/VoIP), Firewalls, SO Windows/Linux, Active Directory, Bases de Datos o proveedores externos antes de escalar.',
+            ]
+          : language === 'FR'
+          ? [
+              'Piloté les **incidents Tier-3 de bout en bout** sur CTI, IVR, composeurs prédictifs (**Avaya**) et enregistreurs voix/écran (**Nice Perform**) pour **40 000+ postes (99,98% disponibilité, SLA <1h, 500k+ $US économisés)** et rédigé des rapports RCA formels et diplomatiques pour les grandes banques et opérateurs brésiliens.',
+              "Identifié des schémas systémiques sur 100 000+ enregistrements quotidiens pour rédiger des playbooks, automatiser les correctifs (**-99,8% temps de reporting** ; **audits réduits d'1 semaine à 10 secondes**) et suivre les tickets fournisseurs jusqu'aux correctifs officiels.",
+              "Reçu, créé, trié, routé et clôturé les tickets Tier-3 dans des **workflows ITSM d'entreprise**—appliquant une **isolation de panne basée sur les preuves** entre Dev, Réseaux (LAN/WAN, SIP/VoIP), Pare-feux, OS Windows/Linux, Active Directory, Bases de Données ou éditeurs externes avant escalade.",
+            ]
+          : [
+              'Owned **Tier-3 incidents end-to-end** across CTI, IVR, predictive dialers (**Avaya**), and voice/screen recorders (**Nice Perform**) for **40,000+ workstations (99.98% uptime, <1-hour SLAs, US$ 500k+ saved)** and authored formal diplomatic client RCA reports for major Brazilian banks and telecoms.',
+              'Uncovered systemic patterns across 100,000+ daily records to create playbooks, build automated fixes (**-99.8% reporting time**; reducing **audits from 1 week to 10 seconds**), and drive vendor tickets to official patches.',
+              'Received, created, triaged, routed, and closed Tier-3 incident tickets across **enterprise ITSM ticketing workflows**—enforcing **evidence-based fault isolation** across Dev, Networks (LAN/WAN, SIP/VoIP), Firewalls, Windows/Linux OS, Active Directory, Databases, or external vendors before escalating.',
+            ],
+      technologies: ['Enterprise ITSM / Ticketing Workflows', 'Tier-3 Support', 'CTI / IVR / Dialers (Avaya, Nice Perform)', 'Active Directory', 'TCP/IP & Routing', 'SIP / VoIP', 'Windows & Linux OS', 'Firewalls', 'Bash / Batch Scripting', 'T-SQL Automation', 'RCA Reports'],
+      ...baseEmpty,
+      pt: {
+        shortTitle: 'Atento',
+        role: 'Especialista de Suporte Tier-3 (CTI & Telecom)',
+        canvasLabel: 'Atento',
+        metricHighlight: '99,98% Uptime · <1h SLA',
+        businessValue: '',
+        engineeringFeat: '',
+        contextProblem: '',
+        architecturalSolution: '',
+        engineeringLesson: '',
+        metricDetails: [],
+      },
+    };
+
+    return [nexaNode, summerhillNode, altitudeNode, atentoNode];
   };
+
+  const getSkillsList = () =>
+    language === 'PT'
+      ? [
+          { category: 'Liderança de Suporte & Operações ITSM', items: 'Ownership de Incidentes Tier-2 / Tier-3 & Triagem de Chamados (Abertura, Roteamento, Escalonamento e Fechamento), Análise de Causa-Raiz (RCA), Governança de SLA (<1h), Playbooks, Runbooks & Base de Conhecimento (SOPs), Mentoria & Onboarding, Plataformas de Ticketing & Fluxos (Jira, Asana, Enterprise ITSM).' },
+          { category: 'Hardware, Periféricos & Redes', items: 'Redes Físicas e Lógicas (TCP/IP, LAN/WAN), Firewalls, VPNs, Wireshark, SO Windows & Linux, Active Directory, PDVs/POS Distribuídos & Periféricos, Etiquetas Eletrônicas / Fluxos GS1, CTI / IVR / SIP & VoIP, Troubleshooting Remoto e On-Site.' },
+          { category: 'APIs, Cloud & Observabilidade', items: 'APIs RESTful, Postman, curl, AWS (CloudWatch Logs/Metrics, KMS Encryption, API Gateway, Lambda), Rastreabilidade Ponta a Ponta (trace_id), Telemetria & Verificação de Webhooks, Análise de Logs & Alertas.' },
+          { category: 'Bancos de Dados & Engenharia', items: 'MS SQL Server, Sybase (Espelhamento/Integração), Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash / Shell Scripting, Docker, DR/BCP.' },
+        ]
+      : language === 'ES'
+      ? [
+          { category: 'Liderazgo de Soporte y Operaciones ITSM', items: 'Ownership de Incidentes Tier-2 / Tier-3 y Triaje de Tickets (Recepción, Enrutamiento, Escalación y Cierre), Análisis de Causa Raíz (RCA), Gobernanza SLA (<1h), Playbooks, Runbooks y Base de Conocimiento (SOPs), Mentoría y Onboarding, Plataformas de Ticketing y Flujos (Jira, Asana, Enterprise ITSM).' },
+          { category: 'Hardware, Periféricos y Redes', items: 'Redes Físicas y Lógicas (TCP/IP, LAN/WAN), Firewalls, VPNs, Wireshark, SO Windows y Linux, Active Directory, POS Distribuidos y Periféricos, Etiquetas Electrónicas / Flujos GS1, CTI / IVR / SIP y VoIP, Troubleshooting Remoto y On-Site.' },
+          { category: 'APIs, Cloud y Observabilidad', items: 'APIs RESTful, Postman, curl, AWS (CloudWatch Logs/Metrics, KMS Encryption, API Gateway, Lambda), Trazabilidad Extremo a Extremo (trace_id), Telemetría y Verificación de Webhooks, Análisis de Logs y Alertas.' },
+          { category: 'Bases de Datos e Ingeniería', items: 'MS SQL Server, Sybase (Replicación/Integración), Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash / Shell Scripting, Docker, DR/BCP.' },
+        ]
+      : language === 'FR'
+      ? [
+          { category: 'Leadership Support & Opérations ITSM', items: "Gestion d'Incidents Tier-2 / Tier-3 & Triage (Réception, Routage, Escalade & Clôture), Analyse de Cause Racine (RCA), Gouvernance SLA (<1h), Playbooks, Runbooks & Base de Connaissances (SOP), Mentorat & Onboarding, Plateformes ITSM & Tickets (Jira, Asana, Enterprise ITSM)." },
+          { category: 'Matériel, Périphériques & Réseaux', items: 'Réseaux Physiques et Logiques (TCP/IP, LAN/WAN), Pare-feux, VPN, Wireshark, OS Windows & Linux, Active Directory, POS Distribués & Périphériques, Étiquettes Électroniques / GS1, CTI / IVR / SIP & VoIP, Dépannage à Distance & Sur Site.' },
+          { category: 'APIs, Cloud & Observabilité', items: 'APIs RESTful, Postman, curl, AWS (CloudWatch Logs/Metrics, KMS Encryption, API Gateway, Lambda), Traçabilité Bout en Bout (trace_id), Télémétrie & Vérification Webhooks, Analyse de Logs & Alerting.' },
+          { category: 'Bases de Données & Ingénierie', items: 'MS SQL Server, Sybase (Réplication/Intégration), Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash / Shell Scripting, Docker, DR/BCP.' },
+        ]
+      : [
+          { category: 'Support Leadership & ITSM Operations', items: 'Tier-2 / Tier-3 Incident Ownership & Ticket Triage (Intake, Routing, Escalation & Closure), Root Cause Analysis (RCA), SLA Governance (<1h), Playbooks, Runbooks & Knowledge Base (SOPs), Team Mentoring & Onboarding, Ticketing & Workflow Platforms (Jira, Asana, Enterprise ITSM).' },
+          { category: 'Hardware, Peripherals & Networking', items: 'Physical & Logical Networking (TCP/IP, LAN/WAN), Firewalls, VPNs, Wireshark, Windows & Linux OS, Active Directory, Distributed POS & Store Peripherals, Electronic Shelf Tags / GS1 Workflows, CTI / IVR / SIP & VoIP, Remote On-Site Troubleshooting.' },
+          { category: 'APIs, Cloud & Observability', items: 'RESTful APIs, Postman, curl, AWS (CloudWatch Logs/Metrics, KMS Encryption, API Gateway, Lambda), End-to-End Traceability (trace_id), Webhook Telemetry & Verification, Log Analysis & Alerting.' },
+          { category: 'Databases & Engineering', items: 'MS SQL Server, Sybase (Mirroring/Integration), Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash / Shell Scripting, Docker, DR/BCP.' },
+        ];
+
+  const getDegreesList = () =>
+    language === 'PT'
+      ? [
+          {
+            title: 'Bacharelado em Ciência da Computação',
+            institution: 'Universidade Estácio de Sá (Estácio)',
+            period: '2023 – Nov 2026 (Concluído)',
+            coursework: 'Protocolos de Redes, Microcontroladores & IoT, Sistemas Distribuídos & Computação Paralela, Computação em Nuvem, Big Data, Algoritmos em Grafos, Inteligência Artificial.',
+          },
+          {
+            title: 'Tecnólogo em Jogos Digitais & Arquitetura de Software',
+            institution: 'Universidade Cruzeiro do Sul (UNICSUL)',
+            period: '2013 – 2014',
+            wesEquivalency: 'Equivalência Acadêmica Canadense (WES): Canadian Two-Year Post-Secondary Diploma',
+            coursework: 'Otimização de Framerate, Matemática Vetorial, Física de Sistemas, Gestão Determinística de Memória, C#, T-SQL.',
+          },
+        ]
+      : language === 'ES'
+      ? [
+          {
+            title: 'Grado en Ciencias de la Computación',
+            institution: 'Universidade Estácio de Sá (Estácio)',
+            period: '2023 – Nov 2026 (Graduado)',
+            coursework: 'Protocolos de Red, Microcontroladores e IoT, Sistemas Distribuidos y Computación Paralela, Cloud Computing, Big Data, Algoritmos de Grafos, Inteligencia Artificial.',
+          },
+          {
+            title: 'Tecnólogo en Desarrollo de Juegos y Arquitectura de Software',
+            institution: 'Universidade Cruzeiro do Sul (UNICSUL)',
+            period: '2013 – 2014',
+            wesEquivalency: 'Evaluación Académica Canadiense (WES): Canadian Two-Year Post-Secondary Diploma',
+            coursework: 'Optimización de Framerate, Matemática Vectorial, Física de Sistemas, Gestión Determinista de Memoria, C#, T-SQL.',
+          },
+        ]
+      : language === 'FR'
+      ? [
+          {
+            title: 'Licence (B.Sc.) en Informatique',
+            institution: 'Universidade Estácio de Sá (Estácio)',
+            period: '2023 – Nov 2026 (Diplômé)',
+            coursework: 'Protocoles Réseau, Microcontrôleurs & IoT, Systèmes Distribués & Calcul Parallèle, Cloud Computing, Big Data, Algorithmes de Graphes, Intelligence Artificielle.',
+          },
+          {
+            title: 'Diplôme Technologique en Développement de Jeux & Architecture Logicielle',
+            institution: 'Universidade Cruzeiro do Sul (UNICSUL)',
+            period: '2013 – 2014',
+            wesEquivalency: 'Équivalence Académique Canadienne (WES) : Canadian Two-Year Post-Secondary Diploma',
+            coursework: 'Optimisation Framerate, Mathématiques Vectorielles, Physique Système, Gestion Déterministe de Mémoire, C#, T-SQL.',
+          },
+        ]
+      : [
+          {
+            title: 'Bachelor of Science in Computer Science',
+            institution: 'Universidade Estácio de Sá (Estácio)',
+            period: '2023 – Nov 2026 (Graduated)',
+            coursework: 'Network Protocols, Microcontrollers & IoT, Distributed Systems & Parallel Computing, Cloud Computing, Big Data, Graph Algorithms, Artificial Intelligence.',
+          },
+          {
+            title: 'Associate Degree in Game Development & Software Architecture',
+            institution: 'Universidade Cruzeiro do Sul (UNICSUL)',
+            period: '2013 – 2014',
+            wesEquivalency: 'Canadian Educational Credential Assessment (WES): Canadian Two-Year Post-Secondary Diploma',
+            coursework: 'Framerate Optimization, Vector Mathematics, System Physics, Deterministic Memory Management, C#, T-SQL.',
+          },
+        ];
+
+  const getCertificationsList = () =>
+    language === 'PT'
+      ? [
+          { title: 'Certificação Especialista Linux (Admin, Network Servers & Security)', markdown: '**Certificação Especialista Linux (Admin, Network Servers & Security)** — 4Linux' },
+          { title: 'Redes de Computadores & Infraestrutura — Impacta Tecnologia · Montagem e Manutenção de Hardware — SENAI', markdown: '**Redes de Computadores & Infraestrutura** — Impacta Tecnologia · **Montagem e Manutenção de Hardware** — SENAI' },
+          { title: 'Telecomunicações Críticas & Sistemas CTI', markdown: '**Telecomunicações Críticas & Sistemas CTI** — Avaya (Nice Perform) & ddCom Systems' },
+          { title: 'SQL Tuning & Otimização de Queries (MSSQL / Oracle) · Padrões de Projeto GoF & Clean Architecture em C# · GitFlow & CI', markdown: '**SQL Tuning & Otimização de Queries (MSSQL / Oracle)** · **Padrões de Projeto GoF & Clean Architecture em C#** · **GitFlow & CI**' },
+          { title: 'Extensão Universitária em Desenvolvimento de Games com Unity 3D', markdown: '**Extensão Universitária em Desenvolvimento de Games com Unity 3D** — Pontifícia Universidade Católica de São Paulo (PUC-SP) (48 horas, 2016)' },
+        ]
+      : language === 'ES'
+      ? [
+          { title: 'Certificación Especialista Linux (Admin, Network Servers & Security)', markdown: '**Certificación Especialista Linux (Admin, Network Servers & Security)** — 4Linux' },
+          { title: 'Redes de Computadoras e Infraestructura — Impacta Tecnologia · Ensamblaje y Mantenimiento de Hardware — SENAI', markdown: '**Redes de Computadoras e Infraestructura** — Impacta Tecnologia · **Ensamblaje y Mantenimiento de Hardware** — SENAI' },
+          { title: 'Telecomunicaciones Críticas y Sistemas CTI', markdown: '**Telecomunicaciones Críticas y Sistemas CTI** — Avaya (Nice Perform) & ddCom Systems' },
+          { title: 'SQL Tuning & Query Optimization (MSSQL / Oracle) · GoF Design Patterns & Clean Architecture in C# · GitFlow & CI', markdown: '**SQL Tuning & Query Optimization (MSSQL / Oracle)** · **GoF Design Patterns & Clean Architecture in C#** · **GitFlow & CI**' },
+          { title: 'Extensión Universitaria en Desarrollo de Juegos con Unity 3D', markdown: '**Extensión Universitaria en Desarrollo de Juegos con Unity 3D** — Pontifícia Universidade Católica de São Paulo (PUC-SP) (48 horas, 2016)' },
+        ]
+      : language === 'FR'
+      ? [
+          { title: 'Certification Spécialiste Linux (Admin, Network Servers & Security)', markdown: '**Certification Spécialiste Linux (Admin, Network Servers & Security)** — 4Linux' },
+          { title: 'Réseaux Informatiques & Infrastructure — Impacta Tecnologia · Assemblage & Maintenance Matérielle — SENAI', markdown: '**Réseaux Informatiques & Infrastructure** — Impacta Tecnologia · **Assemblage & Maintenance Matérielle** — SENAI' },
+          { title: 'Télécommunications Critiques & Systèmes CTI', markdown: '**Télécommunications Critiques & Systèmes CTI** — Avaya (Nice Perform) & ddCom Systems' },
+          { title: 'SQL Tuning & Query Optimization (MSSQL / Oracle) · GoF Design Patterns & Clean Architecture in C# · GitFlow & CI', markdown: '**SQL Tuning & Query Optimization (MSSQL / Oracle)** · **GoF Design Patterns & Clean Architecture in C#** · **GitFlow & CI**' },
+          { title: 'Extension Universitaire en Développement de Jeux Unity 3D', markdown: '**Extension Universitaire en Développement de Jeux Unity 3D** — Pontifícia Universidade Católica de São Paulo (PUC-SP) (48 heures, 2016)' },
+        ]
+      : [
+          { title: 'Linux Specialist Certification (Admin, Network Servers & Security)', markdown: '**Linux Specialist Certification (Admin, Network Servers & Security)** — 4Linux' },
+          { title: 'Computer Networks & Infrastructure — Impacta Tecnologia · Computer Hardware Assembly & Maintenance — SENAI', markdown: '**Computer Networks & Infrastructure** — Impacta Tecnologia · **Computer Hardware Assembly & Maintenance** — SENAI' },
+          { title: 'Critical Telecommunications & CTI Systems', markdown: '**Critical Telecommunications & CTI Systems** — Avaya (Nice Perform) & ddCom Systems' },
+          { title: 'SQL Tuning & Query Optimization (MSSQL / Oracle) · GoF Design Patterns & Clean Architecture in C# · GitFlow & CI', markdown: '**SQL Tuning & Query Optimization (MSSQL / Oracle)** · **GoF Design Patterns & Clean Architecture in C#** · **GitFlow & CI**' },
+          { title: 'University Extension in Game Development with Unity 3D', markdown: '**University Extension in Game Development with Unity 3D** — Pontifícia Universidade Católica de São Paulo (PUC-SP) (48 hours, 2016)' },
+        ];
+
+  const getLanguagesLineText = () =>
+    language === 'PT'
+      ? 'Inglês: Fluente / Proficiência Profissional Plena (CEFR C1 — 3,5+ Anos de Experiência no Canadá) | Português: Nativo (CEFR C2) | Espanhol: Elementar (A2) | Francês: Elementar (A2)'
+      : language === 'ES'
+      ? 'Inglés: Fluido / Competencia Profesional Plena (CEFR C1 — 3,5+ Años de Experiencia en Canadá) | Portugués: Nativo (CEFR C2) | Español: Elemental (A2) | Francés: Elemental (A2)'
+      : language === 'FR'
+      ? "Anglais: Courant / Maîtrise Professionnelle Complète (CEFR C1 — 3,5+ Ans d'Expérience au Canada) | Portugais: Natif (CEFR C2) | Espagnol: Élémentaire (A2) | Français: Élémentaire (A2)"
+      : 'English: Fluent / Full Professional Working Proficiency (CEFR C1 — 3.5+ Years Canadian Work Experience) | Portuguese: Native (CEFR C2) | Spanish: Elementary (A2) | French: Elementary (A2)';
 
   const buildPdfPayload = (): PdfResumePayload => {
     const nodes = getProfessionalNodes();
-
-    const experiences = nodes.map((node) => {
-      const content = getNodeContent(node, language);
-      const bullets =
-        node.bullets && node.bullets.length > 0
-          ? node.bullets
-          : [
-              `${t(language, 'resume.businessRoi')} ${content.businessValue}`,
-              `${t(language, 'resume.engineeringFeat')} ${content.engineeringFeat}`,
-              `${t(language, 'resume.solution')} ${content.architecturalSolution}`,
-            ];
-
-      return {
-        company: node.company,
-        role: content.role,
-        period: node.period,
-        location: node.location,
-        careerProgression: node.careerProgression,
-        bullets,
-        technologies: language === 'EN' ? node.technologies : node.technologies.slice(0, 7),
-      };
-    });
-
-    const skills =
-      language === 'EN'
-        ? [
-            {
-              category: 'Support Leadership & ITSM Operations',
-              items: 'Tier-2 / Tier-3 Incident Ownership & Ticket Triage (Intake, Routing, Escalation & Closure), Root Cause Analysis (RCA), SLA Governance (<1h), Playbooks, Runbooks & Knowledge Base (SOPs), Team Mentoring & Onboarding, Ticketing & Workflow Platforms (Jira, Asana, Enterprise ITSM).',
-            },
-            {
-              category: 'Hardware, Peripherals & Networking',
-              items: 'Physical & Logical Networking (TCP/IP, LAN/WAN), Firewalls, VPNs, Wireshark, Windows & Linux OS, Active Directory, Distributed POS & Store Peripherals, Electronic Shelf Tags / GS1 Workflows, CTI / IVR / SIP & VoIP, Remote On-Site Troubleshooting.',
-            },
-            {
-              category: 'APIs, Cloud & Observability',
-              items: 'RESTful APIs, Postman, curl, AWS (CloudWatch Logs/Metrics, KMS Encryption, API Gateway, Lambda), End-to-End Traceability (trace_id), Webhook Telemetry & Verification, Log Analysis & Alerting.',
-            },
-            {
-              category: 'Databases & Engineering',
-              items: 'MS SQL Server, Sybase (Mirroring/Integration), Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash / Shell Scripting, Docker, DR/BCP.',
-            },
-          ]
-        : [
-            {
-              category: t(language, 'skills.archPatterns').replace(/:$/, ''),
-              items: 'Event-Driven Architecture (EDA), Distributed Microservices, Domain-Driven Design (DDD), CQRS, Transactional Outbox Pattern, Zero-Trust Security, High Availability, Disaster Recovery (DR/BCP), ACID Compliance.',
-            },
-            {
-              category: t(language, 'skills.langFrameworks').replace(/:$/, ''),
-              items: 'C#, .NET Core, .NET Framework, Python, TypeScript, SQL (T-SQL, PL/SQL), Java, Bash/Shell Scripting, Entity Framework, ASP.NET Core RESTful APIs.',
-            },
-            {
-              category: t(language, 'skills.dbMessaging').replace(/:$/, ''),
-              items: 'Microsoft SQL Server, PostgreSQL, Sybase SQL Anywhere, Oracle DB, Apache Kafka, RabbitMQ, Clustered Index Tuning, Table Partitioning, Query Optimization, Transaction Log Management, ETL Pipelines.',
-            },
-            {
-              category: t(language, 'skills.devopsInfra').replace(/:$/, ''),
-              items: 'Docker, Kubernetes, Linux System Internals (Kernel, Networking, SysAdmin), Active Directory, LDAP, CI/CD, Computer Telephony Integration (CTI, SIP/VoIP).',
-            },
-          ];
-
-    const degrees =
-      language === 'EN'
-        ? [
-            {
-              title: 'Bachelor of Science in Computer Science',
-              institution: 'Universidade Estácio de Sá (Estácio)',
-              period: '2023 – Nov 2026 (Graduated)',
-              coursework: 'Network Protocols, Microcontrollers & IoT, Distributed Systems & Parallel Computing, Cloud Computing, Big Data, Graph Algorithms, Artificial Intelligence.',
-            },
-            {
-              title: 'Associate Degree in Game Development & Software Architecture',
-              institution: 'Universidade Cruzeiro do Sul (UNICSUL)',
-              period: '2013 – 2014',
-              wesEquivalency: 'Canadian Educational Credential Assessment (WES): Canadian Two-Year Post-Secondary Diploma',
-              coursework: 'Framerate Optimization, Vector Mathematics, System Physics, Deterministic Memory Management, C#, T-SQL.',
-            },
-          ]
-        : PROFILE_DATA.academicDegrees.map((deg) => ({
-            title:
-              language === 'PT'
-                ? deg.degreeName
-                : language === 'FR'
-                ? deg.degreeNameFR || deg.degreeNameEN
-                : deg.degreeNameES || deg.degreeNameEN,
-            institution: deg.institution,
-            period: deg.period,
-            wesEquivalency: deg.internationalEquivalency
-              ? `${
-                  language === 'PT'
-                    ? 'Equivalência Acadêmica Canadense (WES):'
-                    : language === 'FR'
-                    ? 'Équivalence Académique Canadienne (WES) :'
-                    : 'Equivalencia Académica Canadiense (WES):'
-                } ${deg.internationalEquivalency.canadianEquivalency}`
-              : undefined,
-            coursework:
-              language === 'PT'
-                ? deg.focus
-                : language === 'FR'
-                ? (deg as any).focusFR || deg.focusEN
-                : (deg as any).focusES || deg.focusEN,
-          }));
-
-    const certifications =
-      language === 'EN'
-        ? [
-            {
-              title: 'Linux Specialist Certification (Admin, Network Servers & Security)',
-              markdown: '**Linux Specialist Certification (Admin, Network Servers & Security)** — 4Linux',
-            },
-            {
-              title: 'Computer Networks & Infrastructure — Impacta Tecnologia · Computer Hardware Assembly & Maintenance — SENAI',
-              markdown: '**Computer Networks & Infrastructure** — Impacta Tecnologia · **Computer Hardware Assembly & Maintenance** — SENAI',
-            },
-            {
-              title: 'Critical Telecommunications & CTI Systems',
-              markdown: '**Critical Telecommunications & CTI Systems** — Avaya (Nice Perform) & ddCom Systems',
-            },
-            {
-              title: 'SQL Tuning & Query Optimization (MSSQL / Oracle) · GoF Design Patterns & Clean Architecture in C# · GitFlow & CI',
-              markdown: '**SQL Tuning & Query Optimization (MSSQL / Oracle)** · **GoF Design Patterns & Clean Architecture in C#** · **GitFlow & CI**',
-            },
-            {
-              title: 'University Extension in Game Development with Unity 3D',
-              markdown: '**University Extension in Game Development with Unity 3D** — Pontifícia Universidade Católica de São Paulo (PUC-SP) (48 hours, 2016)',
-            },
-          ]
-        : [
-            {
-              title:
-                language === 'PT'
-                  ? 'Formação Especialista Linux (Admin, Network Servers & Security — 4Linux) · SQL Tuning & Otimização de Queries (MSSQL/Oracle) · Padrões de Projeto GoF e Clean Architecture em C# · GitFlow & Integração Contínua'
-                  : language === 'FR'
-                  ? 'Certification Spécialiste Linux (Admin, Serveurs Réseau & Sécurité — 4Linux) · Tuning SQL & Optimisation de Requêtes (MSSQL/Oracle) · Design Patterns GoF & Clean Architecture en C# · GitFlow & Intégration Continue'
-                  : 'Certificación Especialista Linux (Admin, Servidores de Red y Seguridad — 4Linux) · SQL Tuning y Optimización de Consultas (MSSQL/Oracle) · Patrones de Diseño GoF y Clean Architecture en C# · GitFlow e Integración Continua',
-            },
-          ];
-
-    const languagesLine =
-      language === 'PT'
-        ? 'Inglês (Profissional Pleno - CEFR C1 · Mais de 3 Anos de Experiência no Canadá) | Português (Nativo - CEFR C2) | Espanhol (Elementar - A2) | Francês (Elementar - A2)'
-        : language === 'FR'
-        ? "Anglais (Professionnel - CEFR C1 · 3+ Ans d'Expérience au Canada) | Portugais (Natif - CEFR C2) | Espagnol (Élémentaire - A2) | Français (Élémentaire - A2)"
-        : language === 'ES'
-        ? 'Inglés (Profesional - CEFR C1 · Más de 3 Años de Experiencia en Canadá) | Portugués (Nativo - CEFR C2) | Español (A2) | Francés (A2)'
-        : 'English: Fluent / Full Professional Working Proficiency (CEFR C1 — 3.5+ Years Canadian Work Experience) | Portuguese: Native (CEFR C2) | Spanish: Elementary (A2) | French: Elementary (A2)';
+    const experiences = nodes.map((node) => ({
+      company: node.company,
+      role: node.role,
+      period: node.period,
+      location: node.location,
+      careerProgression: node.careerProgression,
+      bullets: node.bullets || [],
+      technologies: node.technologies,
+    }));
 
     return {
       language,
       fullName: PROFILE_DATA.name,
-      headline:
-        language === 'EN'
-          ? 'Senior Technical Support & Integration Specialist | Hardware, Networks, Databases & REST APIs'
-          : 'Staff Systems Engineer | Principal Systems Architect',
-      locationLine: getProfileLocation(language).replace(/\s{3}\|\s{3}/g, ' | '),
+      headline: getProfileTitle(language),
+      locationLine: getProfileLocation(language),
       email,
       phone,
       linkedinUrl: 'https://linkedin.com/in/thaleseverardo',
@@ -531,31 +558,31 @@ export const ResumeView: React.FC<ResumeViewProps> = ({
       experiences,
       skillsTitle:
         language === 'PT'
-          ? 'COMPETÊNCIAS TÉCNICAS (HARD SKILLS)'
+          ? 'COMPETÊNCIAS TÉCNICAS & OPERACIONAIS'
           : language === 'FR'
           ? 'COMPÉTENCES TECHNIQUES'
           : language === 'ES'
           ? 'COMPETENCIAS TÉCNICAS'
           : 'TECHNICAL SKILLS & COMPETENCIES',
-      skills,
+      skills: getSkillsList(),
       educationTitle:
         language === 'PT'
-          ? 'FORMAÇÃO ACADÊMICA & TÍTULOS SUPERIORES'
+          ? 'FORMAÇÃO ACADÊMICA & CREDENCIAIS'
           : language === 'FR'
-          ? 'FORMATION & DIPLÔMES ACADÉMIQUES'
+          ? 'FORMATION & DIPLÔMES'
           : language === 'ES'
-          ? 'EDUCACIÓN Y TÍTULOS ACADÉMICOS'
+          ? 'EDUCACIÓN Y CREDENCIALES'
           : 'EDUCATION & CREDENTIALS',
-      degrees,
+      degrees: getDegreesList(),
       certificationsTitle:
         language === 'PT'
-          ? 'CERTIFICAÇÕES DE MERCADO'
+          ? 'CERTIFICAÇÕES & CURSOS ESPECIALIZADOS'
           : language === 'FR'
-          ? 'CERTIFICATIONS'
+          ? 'CERTIFICATIONS & FORMATIONS SPÉCIALISÉES'
           : language === 'ES'
-          ? 'CERTIFICACIONES'
+          ? 'CERTIFICACIONES Y CURSOS ESPECIALIZADOS'
           : 'CERTIFICATIONS & SPECIALIZED COURSES',
-      certifications,
+      certifications: getCertificationsList(),
       languagesTitle:
         language === 'PT'
           ? 'IDIOMAS'
@@ -564,7 +591,7 @@ export const ResumeView: React.FC<ResumeViewProps> = ({
           : language === 'ES'
           ? 'IDIOMAS'
           : 'LANGUAGES',
-      languagesLine,
+      languagesLine: getLanguagesLineText(),
     };
   };
 
@@ -989,49 +1016,14 @@ export const ResumeView: React.FC<ResumeViewProps> = ({
             {PROFILE_DATA.name.toUpperCase()}
           </h1>
           <div className="text-[clamp(0.68rem,2.5vw,0.875rem)] font-medium text-zinc-700 dark:text-zinc-300 mt-1 flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-0.5 tracking-tight leading-tight print:text-zinc-800 print:text-[10pt]">
-            {language === 'EN' ? (
-              <>
-                <span>Senior Technical Support &amp; Integration Specialist</span>
-                <span className="text-zinc-300 dark:text-zinc-700 select-none font-normal hidden sm:inline">|</span>
-                <span>Hardware, Networks, Databases &amp; REST APIs</span>
-              </>
-            ) : (
-              <>
-                <span>Staff Systems Engineer</span>
-                <span className="mx-2.5 text-zinc-300 dark:text-zinc-700 select-none font-normal">|</span>
-                <span>Principal Systems Architect</span>
-              </>
-            )}
+            <span>{getProfileTitle(language)}</span>
           </div>
 
-          {/* LOCALIZAÇÃO E STATUS DE RESIDÊNCIA CANADENSE */}
           <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-zinc-700 dark:text-zinc-300 leading-snug print:text-[9pt] print:mt-1.5">
             <div className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0 -translate-y-px print:text-zinc-600" />
-              <span className="font-medium">
-                {language === 'PT'
-                  ? 'São Paulo, Brasil & Toronto, ON'
-                  : language === 'FR'
-                  ? 'São Paulo, Brésil & Toronto, ON'
-                  : language === 'ES'
-                  ? 'São Paulo, Brasil y Toronto, ON'
-                  : 'São Paulo, SP, Brazil (Remote — US Eastern Time | Thu–Mon Schedule Compatible)'}
-              </span>
+              <span className="font-medium">{getProfileLocation(language)}</span>
             </div>
-            {language !== 'EN' && (
-              <>
-                <span className="text-zinc-300 dark:text-zinc-700 select-none">|</span>
-                <span className="text-zinc-600 dark:text-zinc-400">
-                  {language === 'PT' ? (
-                    <>Ex-Residente <span className="mx-2.5 text-zinc-300 dark:text-zinc-700 select-none font-normal">|</span> Realocação para o Canadá</>
-                  ) : language === 'FR' ? (
-                    <>Ancien Résident <span className="mx-2.5 text-zinc-300 dark:text-zinc-700 select-none font-normal">|</span> Relocalisation au Canada</>
-                  ) : (
-                    <>Ex-residente <span className="mx-2.5 text-zinc-300 dark:text-zinc-700 select-none font-normal">|</span> Relocalización a Canadá</>
-                  )}
-                </span>
-              </>
-            )}
           </div>
 
           {/* 1. LINHA DE CONTATOS INTERATIVA (EXCLUSIVA DE TELA, OCULTA NA IMPRESSÃO) */}
@@ -1162,29 +1154,7 @@ export const ResumeView: React.FC<ResumeViewProps> = ({
             </a>
           </div>
 
-          {/* DESTAQUE DE IDIOMAS & EXPERIÊNCIA CORPORATIVA (EXIBIDO EM PT/ES/FR; EN USA SEÇÃO DEDICADA) */}
-          {language !== 'EN' && (
-            <div className="mt-2 text-xs font-sans text-zinc-600 dark:text-zinc-400 leading-normal print:text-[8.8pt] print:text-zinc-700 print:mt-1.5 flex flex-wrap items-center">
-              <strong className="font-semibold text-zinc-800 dark:text-zinc-200 print:text-zinc-900 mr-2.5">
-                {getLanguagesLabel(language)}:
-              </strong>
-              <span>
-                {language === 'PT'
-                  ? 'Inglês (Fluente — Mais de 3 Anos de Experiência no Canadá)'
-                  : language === 'FR'
-                  ? "Anglais (Courant — 3+ Ans d'Expérience Professionnelle au Canada)"
-                  : 'Inglés (Fluido — Más de 3 Años de Experiencia Laboral en Canadá)'}
-              </span>
-              <span className="mx-2.5 text-zinc-300 dark:text-zinc-700 select-none font-normal">|</span>
-              <span>
-                {language === 'PT'
-                  ? 'Português (Nativo)'
-                  : language === 'FR'
-                  ? 'Portugais (Natif)'
-                  : 'Portugués (Nativo)'}
-              </span>
-            </div>
-          )}
+
         </div>
 
         {/* RESUMO PROFISSIONAL */}
@@ -1197,361 +1167,142 @@ export const ResumeView: React.FC<ResumeViewProps> = ({
           </p>
         </div>
 
-        {/* EXPERIÊNCIA PROFISSIONAL — ORDEM CRONOLÓGICA REVERSA */}
+        {/* EXPERIÊNCIA PROFISSIONAL — ORDEM CRONOLÓGICA REVERSA (UNIFICADA EM PT/EN/ES/FR) */}
         <div className="mb-6 space-y-5 sm:space-y-6">
           <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
             {t(language, 'resume.coreExperience')}
           </h2>
 
-          {getProfessionalNodes().map((node) => {
-            const content = getNodeContent(node, language);
-            const isCanadianEN = language === 'EN';
-
-            const roleText = content.role;
-            const roiText = content.businessValue;
-            const featText = content.engineeringFeat;
-            const solText = content.architecturalSolution;
-
-            return (
-              <div key={node.id} className="space-y-1 text-xs sm:text-[13px]">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between font-bold gap-1 sm:gap-4">
-                  <div className="text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 print:text-black leading-snug">
-                    <span className="font-bold mr-2">{node.company}</span>
-                    <span className="opacity-40 font-normal mr-1.5">—</span>
-                    <span className="text-zinc-700 dark:text-zinc-300 font-medium print:text-black">
-                      {roleText}
-                    </span>
-                  </div>
-                  <span className="font-mono text-[11px] opacity-70 shrink-0 sm:pt-0.5 inline-flex items-center gap-1.5">
-                    <span>{node.period} · {node.location}</span>
-                    {language !== 'EN' && (
-                      <span className="inline-flex items-center text-xs leading-none print:hidden select-none" title={node.location}>
-                        {node.location.toLowerCase().includes('canada') || node.company.toLowerCase().includes('summerhill') ? '🇨🇦' : '🇧🇷'}
-                      </span>
-                    )}
+          {getProfessionalNodes().map((node) => (
+            <div key={node.id} className="space-y-1 text-xs sm:text-[13px]">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between font-bold gap-1 sm:gap-4">
+                <div className="text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 print:text-black leading-snug">
+                  <span className="font-bold mr-2">{node.company}</span>
+                  <span className="opacity-40 font-normal mr-1.5">—</span>
+                  <span className="text-zinc-700 dark:text-zinc-300 font-medium print:text-black">
+                    {node.role}
                   </span>
                 </div>
-
-                {node.careerProgression && (
-                  <div className="text-[11px] font-sans font-medium text-blue-600/90 dark:text-blue-400/90 print:text-zinc-600 print:text-[8.5pt] italic pt-0.5 pb-0.5">
-                    {node.careerProgression}
-                  </div>
-                )}
-
-                {isCanadianEN ? (
-                  <div className="mt-1.5 space-y-1.5 text-xs sm:text-[12.5px] text-zinc-700 dark:text-zinc-300 leading-relaxed cv-justified-text">
-                    {(node.bullets || [content.businessValue, content.engineeringFeat, content.architecturalSolution])
-                      .filter(Boolean)
-                      .map((bulletText, bIdx) => (
-                        <p key={bIdx} className="flex items-start gap-2">
-                          <span className="text-zinc-400 select-none mt-1 text-[8px]">•</span>
-                          <span>{renderRichText(bulletText)}</span>
-                        </p>
-                      ))}
-                    <div className="font-mono text-[10.5px] opacity-70 pt-0.5 ml-4">
-                      <strong>Technologies:</strong> {node.technologies.join(', ')}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-1 space-y-1 text-xs sm:text-[12.5px] text-zinc-700 dark:text-zinc-300 leading-relaxed cv-justified-text">
-                    <div className="border-l-2 border-blue-600 dark:border-blue-400 pl-3 py-0.5 font-sans text-xs text-zinc-700 dark:text-zinc-300 print:border-gray-400">
-                      <span className="font-bold text-zinc-900 dark:text-zinc-100 mr-1.5">
-                        {t(language, 'resume.businessRoi')}
-                      </span>
-                      <span>{roiText}</span>
-                    </div>
-
-                    <p className="opacity-90 leading-relaxed">
-                      <strong>{t(language, 'resume.engineeringFeat')} </strong>
-                      {featText}
-                    </p>
-
-                    <p className="opacity-80 leading-relaxed">
-                      <strong>{t(language, 'resume.solution')} </strong>
-                      {solText}
-                    </p>
-
-                    <div className="font-mono text-[10.5px] opacity-70 pt-0.5">
-                      <strong>Stack:</strong> {node.technologies.slice(0, 7).join(', ')}
-                    </div>
-                  </div>
-                )}
+                <span className="font-mono text-[11px] opacity-70 shrink-0 sm:pt-0.5">
+                  {node.period} | {node.location}
+                </span>
               </div>
-            );
-          })}
+
+              {node.careerProgression && (
+                <div className="text-[11px] font-sans font-medium text-blue-600/90 dark:text-blue-400/90 print:text-zinc-600 print:text-[8.5pt] italic pt-0.5 pb-0.5">
+                  {node.careerProgression}
+                </div>
+              )}
+
+              <div className="mt-1.5 space-y-1.5 text-xs sm:text-[12.5px] text-zinc-700 dark:text-zinc-300 leading-relaxed cv-justified-text">
+                {(node.bullets || []).map((bulletText, bIdx) => (
+                  <p key={bIdx} className="flex items-start gap-2">
+                    <span className="text-zinc-400 select-none mt-1 text-[8px]">•</span>
+                    <span>{renderRichText(bulletText)}</span>
+                  </p>
+                ))}
+                <div className="font-mono text-[10.5px] opacity-70 pt-0.5 ml-4">
+                  <strong>
+                    {language === 'PT' ? 'Tecnologias:' : language === 'ES' ? 'Tecnologías:' : 'Technologies:'}
+                  </strong>{' '}
+                  {node.technologies.join(', ')}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* SEÇÕES INFERIORES: EN SEGUE ORDEM EXECUTIVA ATUALIZADA; PT/ES/FR MANTÊM PADRÃO ORIGINAL */}
-        {language === 'EN' ? (
-          <div className="mb-6 space-y-7">
-            {/* 1. TECHNICAL SKILLS & COMPETENCIES */}
-            <div className="space-y-2.5">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                TECHNICAL SKILLS &amp; COMPETENCIES
-              </h2>
-              <div className="space-y-1.5 text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                <p className="flex items-start gap-1.5">
+        {/* SEÇÕES INFERIORES UNIFICADAS: SKILLS -> EDUCATION -> CERTIFICATIONS -> LANGUAGES */}
+        <div className="mb-6 space-y-7">
+          <div className="space-y-2.5">
+            <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
+              {language === 'PT'
+                ? 'COMPETÊNCIAS TÉCNICAS & OPERACIONAIS'
+                : language === 'FR'
+                ? 'COMPÉTENCES TECHNIQUES'
+                : language === 'ES'
+                ? 'COMPETENCIAS TÉCNICAS'
+                : 'TECHNICAL SKILLS & COMPETENCIES'}
+            </h2>
+            <div className="space-y-1.5 text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {getSkillsList().map((skill, idx) => (
+                <p key={idx} className="flex items-start gap-1.5">
                   <span className="text-zinc-400 select-none shrink-0">•</span>
                   <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Support Leadership &amp; ITSM Operations:</strong>{' '}
-                    Tier-2 / Tier-3 Incident Ownership &amp; Ticket Triage (Intake, Routing, Escalation &amp; Closure), Root Cause Analysis (RCA), SLA Governance (&lt;1h), Playbooks, Runbooks &amp; Knowledge Base (SOPs), Team Mentoring &amp; Onboarding, Ticketing &amp; Workflow Platforms (Jira, Asana, Enterprise ITSM).
+                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{skill.category}:</strong>{' '}
+                    {skill.items}
                   </span>
                 </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Hardware, Peripherals &amp; Networking:</strong>{' '}
-                    Physical &amp; Logical Networking (TCP/IP, LAN/WAN), Firewalls, VPNs, Wireshark, Windows &amp; Linux OS, Active Directory, Distributed POS &amp; Store Peripherals, Electronic Shelf Tags / GS1 Workflows, CTI / IVR / SIP &amp; VoIP, Remote On-Site Troubleshooting.
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">APIs, Cloud &amp; Observability:</strong>{' '}
-                    RESTful APIs, Postman, curl, AWS (CloudWatch Logs/Metrics, KMS Encryption, API Gateway, Lambda), End-to-End Traceability (trace_id), Webhook Telemetry &amp; Verification, Log Analysis &amp; Alerting.
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Databases &amp; Engineering:</strong>{' '}
-                    MS SQL Server, Sybase (Mirroring/Integration), Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, T-SQL, Bash / Shell Scripting, Docker, DR/BCP.
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* 2. EDUCATION & CREDENTIALS */}
-            <div className="space-y-3">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                EDUCATION &amp; CREDENTIALS
-              </h2>
-              <div className="space-y-3 text-xs sm:text-[13px]">
-                <div className="space-y-1">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between font-bold gap-1">
-                    <div className="text-zinc-900 dark:text-zinc-100 print:text-black">
-                      <span>Bachelor of Science in Computer Science</span>
-                      <span className="opacity-40 font-normal mx-1.5">—</span>
-                      <span className="text-zinc-700 dark:text-zinc-300 font-medium print:text-black">Universidade Estácio de Sá (Estácio)</span>
-                    </div>
-                    <span className="font-mono text-[11px] opacity-70 shrink-0">2023 – Nov 2026 (Graduated)</span>
-                  </div>
-                  <p className="opacity-80 text-xs text-zinc-600 dark:text-zinc-400 leading-normal pt-0.5">
-                    <em>Coursework:</em> Network Protocols, Microcontrollers &amp; IoT, Distributed Systems &amp; Parallel Computing, Cloud Computing, Big Data, Graph Algorithms, Artificial Intelligence.
-                  </p>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between font-bold gap-1">
-                    <div className="text-zinc-900 dark:text-zinc-100 print:text-black">
-                      <span>Associate Degree in Game Development &amp; Software Architecture</span>
-                      <span className="opacity-40 font-normal mx-1.5">—</span>
-                      <span className="text-zinc-700 dark:text-zinc-300 font-medium print:text-black">Universidade Cruzeiro do Sul (UNICSUL)</span>
-                    </div>
-                    <span className="font-mono text-[11px] opacity-70 shrink-0">2013 – 2014</span>
-                  </div>
-                  <div className="text-[11.5px] font-sans leading-tight text-zinc-600 dark:text-zinc-400 print:text-zinc-700 pt-0.5 italic">
-                    Canadian Educational Credential Assessment (WES): Canadian Two-Year Post-Secondary Diploma
-                  </div>
-                  <p className="opacity-80 text-xs text-zinc-600 dark:text-zinc-400 leading-normal pt-0.5">
-                    <em>Coursework:</em> Framerate Optimization, Vector Mathematics, System Physics, Deterministic Memory Management, C#, T-SQL.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. CERTIFICATIONS & SPECIALIZED COURSES */}
-            <div className="space-y-2.5">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                CERTIFICATIONS &amp; SPECIALIZED COURSES
-              </h2>
-              <div className="space-y-1 text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Linux Specialist Certification (Admin, Network Servers &amp; Security)</strong>{' '}
-                    — 4Linux
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Computer Networks &amp; Infrastructure</strong> — Impacta Tecnologia ·{' '}
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Computer Hardware Assembly &amp; Maintenance</strong> — SENAI
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Critical Telecommunications &amp; CTI Systems</strong>{' '}
-                    — Avaya (Nice Perform) &amp; ddCom Systems
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      SQL Tuning &amp; Query Optimization (MSSQL / Oracle) · GoF Design Patterns &amp; Clean Architecture in C# · GitFlow &amp; CI
-                    </strong>
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">University Extension in Game Development with Unity 3D</strong>{' '}
-                    — Pontifícia Universidade Católica de São Paulo (PUC-SP) (48 hours, 2016)
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* 4. LANGUAGES */}
-            <div className="space-y-2">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                LANGUAGES
-              </h2>
-              <p className="text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                English: Fluent / Full Professional Working Proficiency (CEFR C1 — 3.5+ Years Canadian Work Experience) | Portuguese: Native (CEFR C2) | Spanish: Elementary (A2) | French: Elementary (A2)
-              </p>
+              ))}
             </div>
           </div>
-        ) : (
-          <div className="mb-6 space-y-6">
-            <div className="space-y-3">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                {language === 'PT'
-                  ? 'FORMAÇÃO ACADÊMICA & TÍTULOS SUPERIORES'
-                  : language === 'FR'
-                  ? 'FORMATION & DIPLÔMES ACADÉMIQUES'
-                  : 'EDUCACIÓN Y TÍTULOS ACADÉMICOS'}
-              </h2>
-              <div className="space-y-3 text-xs sm:text-[13px]">
-                {PROFILE_DATA.academicDegrees.map((deg) => {
-                  const degreeTitle =
-                    language === 'PT'
-                      ? deg.degreeName
-                      : language === 'FR'
-                      ? deg.degreeNameFR || deg.degreeNameEN
-                      : deg.degreeNameES || deg.degreeNameEN;
-                  const degreeFocus =
-                    language === 'PT'
-                      ? deg.focus
-                      : language === 'FR'
-                      ? (deg as any).focusFR || deg.focusEN
-                      : (deg as any).focusES || deg.focusEN;
 
-                  return (
-                    <div key={deg.id} className="space-y-1">
-                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between font-bold gap-1">
-                        <div className="text-zinc-900 dark:text-zinc-100 print:text-black">
-                          <span>{degreeTitle}</span>
-                          <span className="opacity-40 font-normal mx-1.5">—</span>
-                          <span className="text-zinc-700 dark:text-zinc-300 font-medium print:text-black">{deg.institution}</span>
-                        </div>
-                        <span className="font-mono text-[11px] opacity-70 shrink-0">{deg.period}</span>
-                      </div>
-                      {deg.internationalEquivalency && (
-                        <div className="text-[11.5px] font-sans leading-tight text-zinc-600 dark:text-zinc-400 print:text-zinc-700 pt-0.5">
-                          <span className="font-semibold text-zinc-800 dark:text-zinc-200 print:text-black">
-                            {language === 'PT'
-                              ? 'Equivalência Acadêmica Canadense (WES):'
-                              : language === 'FR'
-                              ? 'Équivalence Académique Canadienne (WES) :'
-                              : 'Equivalencia Académica Canadiense (WES):'}
-                          </span>{' '}
-                          <span className="italic">{deg.internationalEquivalency.canadianEquivalency}</span>
-                        </div>
-                      )}
-                      <p className="opacity-80 text-xs text-zinc-600 dark:text-zinc-400 leading-normal pt-0.5">
-                        {degreeFocus}
-                      </p>
+          <div className="space-y-3">
+            <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
+              {language === 'PT'
+                ? 'FORMAÇÃO ACADÊMICA & CREDENCIAIS'
+                : language === 'FR'
+                ? 'FORMATION & DIPLÔMES'
+                : language === 'ES'
+                ? 'EDUCACIÓN Y CREDENCIALES'
+                : 'EDUCATION & CREDENTIALS'}
+            </h2>
+            <div className="space-y-3 text-xs sm:text-[13px]">
+              {getDegreesList().map((deg, idx) => (
+                <div key={idx} className="space-y-1">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between font-bold gap-1">
+                    <div className="text-zinc-900 dark:text-zinc-100 print:text-black">
+                      <span>{deg.title}</span>
+                      <span className="opacity-40 font-normal mx-1.5">—</span>
+                      <span className="text-zinc-700 dark:text-zinc-300 font-medium print:text-black">{deg.institution}</span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                {language === 'PT'
-                  ? 'COMPETÊNCIAS TÉCNICAS (HARD SKILLS)'
-                  : language === 'FR'
-                  ? 'COMPÉTENCES TECHNIQUES'
-                  : 'COMPETENCIAS TÉCNICAS'}
-              </h2>
-              <div className="space-y-1.5 text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      {language === 'PT' ? 'Arquitetura & Padrões:' : language === 'FR' ? 'Architectures & Patterns :' : 'Arquitectura y Patrones:'}
-                    </strong>{' '}
-                    Event-Driven Architecture (EDA), Distributed Microservices, Domain-Driven Design (DDD), CQRS, Transactional Outbox Pattern, Zero-Trust Security, High Availability, Disaster Recovery (DR/BCP), ACID Compliance.
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      {language === 'PT' ? 'Linguagens & Frameworks:' : language === 'FR' ? 'Langages & Frameworks :' : 'Lenguajes y Frameworks:'}
-                    </strong>{' '}
-                    C#, .NET Core, .NET Framework, Python, TypeScript, SQL (T-SQL, PL/SQL), Java, Bash/Shell Scripting, Entity Framework, ASP.NET Core RESTful APIs.
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      {language === 'PT' ? 'Bancos de Dados & Mensageria:' : language === 'FR' ? 'Bases de Données & Messagerie :' : 'Bases de Datos y Mensajería:'}
-                    </strong>{' '}
-                    Microsoft SQL Server, PostgreSQL, Sybase SQL Anywhere, Oracle DB, Apache Kafka, RabbitMQ, Clustered Index Tuning, Table Partitioning, Query Optimization, Transaction Log Management, ETL Pipelines.
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="text-zinc-400 select-none shrink-0">•</span>
-                  <span>
-                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      {language === 'PT' ? 'DevOps, Infraestrutura & SO:' : language === 'FR' ? 'DevOps, Infrastructure & OS :' : 'DevOps, Infraestructura y SO:'}
-                    </strong>{' '}
-                    Docker, Kubernetes, Linux System Internals (Kernel, Networking, SysAdmin), Active Directory, LDAP, CI/CD, Computer Telephony Integration (CTI, SIP/VoIP).
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
-                {language === 'PT'
-                  ? 'IDIOMAS & CERTIFICAÇÕES DE MERCADO'
-                  : language === 'FR'
-                  ? 'LANGUES & CERTIFICATIONS'
-                  : 'IDIOMAS Y CERTIFICACIONES'}
-              </h2>
-              <div className="space-y-1.5 text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                <p>
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {language === 'PT' ? 'Idiomas:' : language === 'FR' ? 'Langues :' : 'Idiomas:'}
-                  </strong>{' '}
-                  {language === 'PT'
-                    ? 'Inglês (Profissional Pleno - CEFR C1 · Mais de 3 Anos de Experiência no Canadá) | Português (Nativo - CEFR C2) | Espanhol (Elementar - A2) | Francês (Elementar - A2)'
-                    : language === 'FR'
-                    ? "Anglais (Professionnel - CEFR C1 · 3+ Ans d'Expérience au Canada) | Portugais (Natif - CEFR C2) | Espagnol (Élémentaire - A2) | Français (Élémentaire - A2)"
-                    : 'Inglés (Profesional - CEFR C1 · Más de 3 Años de Experiencia en Canadá) | Portugués (Nativo - CEFR C2) | Español (A2) | Francés (A2)'}
-                </p>
-                <p>
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {language === 'PT' ? 'Certificações & Especializações:' : language === 'FR' ? 'Certifications & Spécialisations :' : 'Certificaciones y Especializaciones:'}
-                  </strong>{' '}
-                  {language === 'PT'
-                    ? 'Formação Especialista Linux (Admin, Network Servers & Security — 4Linux) · SQL Tuning & Otimização de Queries (MSSQL/Oracle) · Padrões de Projeto GoF e Clean Architecture em C# · GitFlow & Integração Contínua'
-                    : language === 'FR'
-                    ? 'Certification Spécialiste Linux (Admin, Serveurs Réseau & Sécurité — 4Linux) · Tuning SQL & Optimisation de Requêtes (MSSQL/Oracle) · Design Patterns GoF & Clean Architecture en C# · GitFlow & Intégration Continue'
-                    : 'Certificación Especialista Linux (Admin, Servidores de Red y Seguridad — 4Linux) · SQL Tuning y Optimización de Consultas (MSSQL/Oracle) · Patrones de Diseño GoF y Clean Architecture en C# · GitFlow e Integración Continua'}
-                </p>
-              </div>
+                    <span className="font-mono text-[11px] opacity-70 shrink-0">{deg.period}</span>
+                  </div>
+                  {deg.wesEquivalency && (
+                    <div className="text-[11.5px] font-sans leading-tight text-zinc-600 dark:text-zinc-400 print:text-zinc-700 pt-0.5 italic">
+                      {deg.wesEquivalency}
+                    </div>
+                  )}
+                  <p className="opacity-80 text-xs text-zinc-600 dark:text-zinc-400 leading-normal pt-0.5">
+                    <em>
+                      {language === 'PT' ? 'Disciplinas:' : language === 'ES' ? 'Asignaturas:' : language === 'FR' ? 'Cours :' : 'Coursework:'}
+                    </em>{' '}
+                    {deg.coursework}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        )}
+
+          <div className="space-y-2.5">
+            <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
+              {language === 'PT'
+                ? 'CERTIFICAÇÕES & CURSOS ESPECIALIZADOS'
+                : language === 'FR'
+                ? 'CERTIFICATIONS & FORMATIONS SPÉCIALISÉES'
+                : language === 'ES'
+                ? 'CERTIFICACIONES Y CURSOS ESPECIALIZADOS'
+                : 'CERTIFICATIONS & SPECIALIZED COURSES'}
+            </h2>
+            <div className="space-y-1 text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {getCertificationsList().map((cert, idx) => (
+                <p key={idx} className="flex items-start gap-1.5">
+                  <span className="text-zinc-400 select-none shrink-0">•</span>
+                  <span>{renderRichText(cert.markdown)}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="text-xs font-sans font-bold uppercase tracking-wider border-b pb-1.5 dark:border-zinc-800 border-zinc-200 text-zinc-900 dark:text-zinc-100 print:text-black">
+              {language === 'PT' ? 'IDIOMAS' : language === 'FR' ? 'LANGUES' : language === 'ES' ? 'IDIOMAS' : 'LANGUAGES'}
+            </h2>
+            <p className="text-xs sm:text-[12.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {getLanguagesLineText()}
+            </p>
+          </div>
+        </div>
       </article>
     </div>
   );

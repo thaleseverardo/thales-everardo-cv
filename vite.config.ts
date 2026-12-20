@@ -26,9 +26,9 @@ export default defineConfig(({ mode }) => {
         ],
         manifest: {
           id: '/thales-everardo-cv/',
-          name: 'Thales Everardo // Systems Architect',
+          name: 'Thales Everardo // Technical Support & Integration Specialist',
           short_name: 'ThalesEverardo',
-          description: 'Portfolio - Thales Everardo Albuquerque Reis',
+          description: 'Resume & Technical Portfolio - Thales Everardo Albuquerque Reis',
           theme_color: '#09090b',
           background_color: '#09090b',
           display: 'standalone',

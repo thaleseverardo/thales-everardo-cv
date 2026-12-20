@@ -1,23 +1,24 @@
-# Thales Everardo — Staff Systems Engineer & Systems Architect
+# Thales Everardo — Senior Technical Support & Integration Specialist
 
-> Interactive Systems Architecture & Observability Portfolio: https://thaleseverardo.github.io/thales-everardo-cv/
+> Interactive Resume & Technical Portfolio: https://thaleseverardo.github.io/thales-everardo-cv/
 
 ## Professional Overview
-Systems Architect and Staff Systems Engineer with over 10 years of production experience specializing in high-throughput data engineering, distributed microservices, fault-tolerant computing, and event-driven architectures (EDA). Expert in eliminating mission-critical latencies in enterprise transactional environments under strict ACID compliance.
+Hands-on Senior Technical Support and IT Operations Specialist with 15+ years of enterprise experience—including 8+ years owning Tier-2/Tier-3 incidents under <1-hour SLAs and 3.5+ years in Canada. Proven track record isolating multi-layer faults across cloud/REST APIs (AWS CloudWatch, trace_id log correlation, Postman, curl), networks (TCP/IP, Firewalls, VPNs, Wireshark), physical devices/peripherals (POS, electronic shelf tags, CTI/VoIP telephony), and databases (MS SQL Server, Sybase, Oracle, PostgreSQL).
 
-- Location: São Paulo, Brazil (Open to Global Remote, Hybrid SP, and International Relocation)
-- GitHub: https://github.com/thaleseverardo
+- Location: São Paulo, SP, Brazil (Remote — US Eastern Time | Thu–Mon Schedule Compatible)
+- Email: thales.everardo@gmail.com | Phone: +55 11 96296 9508
 - LinkedIn: https://linkedin.com/in/thaleseverardo
-- Primary Stack: C#, .NET Core, T-SQL, SQL Server, Sybase, Kafka, RabbitMQ, Python, TypeScript, Docker, Kubernetes, Linux Architecture
+- GitHub: https://github.com/thaleseverardo
+- Portfolio: https://thaleseverardo.github.io/thales-everardo-cv
+- Primary Stack: Enterprise ITSM, Jira, Asana, REST APIs, AWS CloudWatch, AWS KMS, trace_id Logging, Postman, curl, TCP/IP, Firewalls, VPNs, Wireshark, Active Directory, Windows/Linux OS, Distributed POS, GS1, CTI/IVR/Avaya/Nice Perform, SIP/VoIP, MS SQL Server, Sybase, Oracle DB, PostgreSQL, C# (.NET Core), TypeScript, Node.js, React, Python, Bash, Docker, DR/BCP
 
-## Core Production Engineering Milestones
-1. Consórcio Magalu (05/2024 - Present): Partitioned asynchronous purge of 11TB legacy transaction logs on SQL Server without lock escalations or production downtime during fiscal reconciliations.
-2. Grupo GPS (06/2023 - 05/2024): Slashed financial computation pipeline latency from 7 days down to 20 minutes (-99.8% latency reduction) with full consistency through clustered table partitioning, deep query tuning, and async parallelization in C#.
-3. Ambar / Construtech (07/2021 - 06/2023): Real-time synchronization of catalogs and inventories across 5 distribution centers with zero order loss using GS1 standard messaging and Transactional Outbox pattern backed by RabbitMQ.
-4. Summerhill / Eco Wave (11/2019 - 06/2021): Geographic heuristic route optimization engine for field technicians with offline-first synchronization, lowering operational travel costs by 22%.
-5. Military Police of São Paulo State (02/2014 - 11/2019): High-availability automated failover architecture for emergency 911/190 dispatch centers with 99.99% uptime, active-active relational clustering, and dynamic SIP/VoIP carrier failover.
+## Core Career Milestones
+1. Nexa Platform (Feb 2024 – Present): Troubleshot multi-tenant integration platform (webhooks, REST APIs, JS widget), trace_id correlation with structured JSON logs & AWS CloudWatch, HMAC-SHA256 webhook verification, AWS KMS (AES-256-GCM), Postman & curl diagnostic suites.
+2. Summerhill Market (Jul 2020 – Feb 2024 | Toronto, ON, Canada): Built the IT department from scratch (Founding DBA -> IT Lead) leading Developer, DBA & IT Intern across 5 stores (500k+ monthly transactions, 30k SKUs); Jira/Asana ticket triage & SLAs, REST APIs with POS (WAN/offline failover) & electronic shelf tags, MS SQL Server/Sybase mirroring, DR/BCP restoring 1 month of data within 24 hours.
+3. Altitude Software & Grupo Ultra (Jan 2017 – Jun 2019 | Contract): Reclaimed 11 Terabytes of disk space on production databases at 99% capacity with zero downtime and zero transactional rollback failures; chunk-wise archival/purge, refactored non-SARGable queries, rebuilt clustered indexes.
+4. Atento (Oct 2007 – Dec 2016): Owned Tier-3 incidents end-to-end across CTI, IVR, Avaya dialers & Nice Perform recorders for 40,000+ workstations (99.98% uptime, <1h SLAs, US$ 500k+ saved); automated fixes (-99.8% reporting time, 1-week to 10-second audits), formal client RCA reports, enterprise ITSM ticketing workflows.
 
-## Full Context & Multi-Language Plaintext Resumes
+## Full Context & Multi-Language Resumes
 - Complete AI Dossier: https://thaleseverardo.github.io/thales-everardo-cv/llms-full.txt
 - English Resume (Markdown): https://thaleseverardo.github.io/thales-everardo-cv/resumes/Thales_Everardo_CV_EN.md
 - Portuguese Resume (Markdown): https://thaleseverardo.github.io/thales-everardo-cv/resumes/Thales_Everardo_CV_PT.md

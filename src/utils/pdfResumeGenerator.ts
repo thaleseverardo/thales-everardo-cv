@@ -527,7 +527,7 @@ export async function generateVectorResumePdf(payload: PdfResumePayload): Promis
       });
 
       y += gap(0.45);
-      const techLabel = payload.language === 'EN' ? '**Technologies:**' : '**Stack:**';
+      const techLabel = payload.language === 'PT' ? '**Tecnologias:**' : payload.language === 'ES' ? '**Tecnologías:**' : '**Technologies:**';
       drawRichMarkdownText(`${techLabel} ${exp.technologies.join(', ')}`, MARGIN_X, CONTENT_W, 8.9, lh(3.65));
 
       y += idx === 2 ? gap(1.5) : gap(4.4);
@@ -561,7 +561,7 @@ export async function generateVectorResumePdf(payload: PdfResumePayload): Promis
         y += lh(3.7) + gap(0.4);
       }
 
-      const cwLabel = payload.language === 'PT' ? '**Disciplinas:**' : '**Coursework:**';
+      const cwLabel = payload.language === 'PT' ? '**Disciplinas:**' : payload.language === 'ES' ? '**Asignaturas:**' : payload.language === 'FR' ? '**Cours :**' : '**Coursework:**';
       drawRichMarkdownText(`${cwLabel} ${deg.coursework}`, MARGIN_X, CONTENT_W, 9.1, lh(3.7));
       y += gap(2.8);
     });

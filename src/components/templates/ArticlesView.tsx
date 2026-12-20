@@ -72,7 +72,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
               {activeArticle.title}
             </h1>
             <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-2">
-              Author: Thales Everardo Albuquerque Reis · Staff Systems Engineer & Systems Architect
+              Author: Thales Everardo Albuquerque Reis · Senior Technical Support & Integration Specialist
             </div>
           </header>
 

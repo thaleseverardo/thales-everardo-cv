@@ -1,6 +1,8 @@
 {
-  "name": "Thales Everardo - System Architect & Software Engineer",
-  "description": "Interactive system architecture and observability portfolio for Thales Everardo, showcasing resilient pipelines, latency optimization, and enterprise distributed systems.",
+  "name": "Thales Everardo - Senior Technical Support & Integration Specialist",
+  "description": "Official resume and technical portfolio of Thales Everardo Albuquerque Reis. Senior Technical Support, Tier-3 Incident Ownership (<1h SLA), Hardware, Networks, Databases & REST APIs.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
