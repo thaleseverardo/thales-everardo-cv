@@ -23,13 +23,13 @@ const REGIONAL_NODE_OVERLAYS: Record<'ES' | 'FR', Record<string, Partial<NodeTra
       architecturalSolution: 'Construcción de pipeline desacoplado en lotes dinámicos con monitoreo de telemetría de buffers de log y control de presión.',
     },
     LATENCY_OPTIMIZER: {
-      role: 'Ingeniero de Software Senior',
+      role: 'Especialista de Soporte Tier-3 y Automatización',
       businessValue: 'Reducción del 99,8% en el tiempo de procesamiento contable y liquidación de nóminas corporativas.',
       engineeringFeat: 'Reducción de la latencia del pipeline de cálculo financiero de 7 días a solo 20 minutos con consistencia total.',
       architecturalSolution: 'Optimización profunda de índices agrupados, particionamiento de tablas históricas y paralelización asíncrona en C#.',
     },
     SYNC_GATEWAY: {
-      role: 'Ingeniero de Software Especialista',
+      role: 'Líder de TI y DBA Fundador',
       businessValue: 'Sincronización en tiempo real de catálogos e inventarios en 5 centros de distribución sin pérdida de pedidos.',
       engineeringFeat: 'Broker de mensajería estándar GS1 que conecta ERP central y terminales de punto de venta POS en tiempo real.',
       architecturalSolution: 'Patrón Transactional Outbox con RabbitMQ y almacenamiento local idempotente con tolerancia a desconexión.',
@@ -55,13 +55,13 @@ const REGIONAL_NODE_OVERLAYS: Record<'ES' | 'FR', Record<string, Partial<NodeTra
       architecturalSolution: "Conception d'un pipeline découplé par lots dynamiques avec surveillance télémétrique de la pression des journaux.",
     },
     LATENCY_OPTIMIZER: {
-      role: 'Ingénieur Logiciel Senior',
+      role: 'Spécialiste Support Tier-3 & Automatisation',
       businessValue: 'Réduction de 99,8% du temps de traitement comptable et de règlement de paie multi-entités.',
       engineeringFeat: 'Réduction de la latence du pipeline de calcul financier de 7 jours à 20 minutes avec cohérence absolue.',
       architecturalSolution: "Optimisation approfondie des index, partitionnement des tables historiques et parallélisation asynchrone en C#.",
     },
     SYNC_GATEWAY: {
-      role: 'Ingénieur Logiciel Spécialiste',
+      role: 'Responsable IT & DBA Fondateur',
       businessValue: 'Synchronisation en temps réel des catalogues et stocks sur 5 centres de distribution sans aucune perte de commande.',
       engineeringFeat: 'Broker de messagerie au standard GS1 reliant ERP central et points de vente POS en temps réel.',
       architecturalSolution: 'Pattern Transactional Outbox avec files RabbitMQ et persistance locale idempotente tolérante aux pannes.',

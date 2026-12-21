@@ -10,6 +10,7 @@ import {
   Search,
   X,
   Settings,
+  Download,
   ChevronDown,
   Check,
   LogOut,
@@ -21,6 +22,8 @@ import { usePWAInstall } from '../../hooks/usePWAInstall';
 import { t, LOCALIZED_LANGUAGE_NAMES } from '../../i18n/translations';
 import { SpeedDialContact } from '../molecules/SpeedDialContact';
 import { PWAInstallGuideModal } from '../molecules/PWAInstallGuideModal';
+import { downloadResumePdf } from '../../utils/pdfResumeGenerator';
+import { logAnalyticsEvent } from '../../services/firebaseAuth';
 
 import thalesAvatar from '../../assets/images/thales_avatar_250x250.webp';
 
@@ -102,6 +105,20 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+
+  const handleHeaderPdfDownload = async () => {
+    if (isDownloadingPdf) return;
+    setIsDownloadingPdf(true);
+    logAnalyticsEvent('cv_download', { extension: 'pdf', language, source: 'header_nav' });
+    try {
+      await downloadResumePdf(language, contact);
+    } catch (e) {
+      console.error('Falha ao baixar PDF no cabeçalho:', e);
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
   const [showInstallGuide, setShowInstallGuide] = useState(false);
   const [radialOpen, setRadialOpen] = useState(false);
   const settingsMenuRef = useRef<HTMLDivElement>(null);
@@ -191,6 +208,28 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </div>
 
           <div className="flex items-center justify-end gap-2.5 shrink-0" ref={settingsMenuRef}>
+            {/* BOTÃO PROEMINENTE DOWNLOAD CV PDF */}
+            <button
+              type="button"
+              disabled={isDownloadingPdf}
+              onClick={handleHeaderPdfDownload}
+              className={`h-9 px-3 rounded-lg border font-sans text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-50 ${
+                theme === 'dark'
+                  ? 'bg-blue-600/15 hover:bg-blue-600/25 border-blue-500/30 text-blue-400 hover:text-blue-300'
+                  : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700 hover:text-blue-800'
+              }`}
+              title={t(language, 'nav.downloadPdf')}
+              aria-label={t(language, 'nav.downloadPdf')}
+            >
+              {isDownloadingPdf ? (
+                <div className="w-3.5 h-3.5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin shrink-0" />
+              ) : (
+                <Download className="w-3.5 h-3.5 shrink-0" />
+              )}
+              <span className="hidden xl:inline">{t(language, 'nav.downloadPdf')}</span>
+              <span className="xl:hidden">{t(language, 'nav.downloadPdfShort')}</span>
+            </button>
+
             {/* INDICADOR TEXTUAL DE IDIOMA ATIVO (LABEL INFORMATIVO, NÃO-CLICÁVEL) */}
             <div className="flex items-center gap-1.5 px-1 font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400 select-none">
               <Globe className="w-4 h-4 text-slate-400 dark:text-zinc-500 opacity-80 shrink-0" />
@@ -242,6 +281,27 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {/* BOTÃO COMPACTO DOWNLOAD CV PDF (MOBILE) */}
+            <button
+              type="button"
+              disabled={isDownloadingPdf}
+              onClick={handleHeaderPdfDownload}
+              className={`h-8 px-2 rounded-lg border font-sans text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer active:scale-95 disabled:opacity-50 ${
+                theme === 'dark'
+                  ? 'bg-blue-600/15 border-blue-500/30 text-blue-400'
+                  : 'bg-blue-50 border-blue-200 text-blue-700'
+              }`}
+              title={t(language, 'nav.downloadPdf')}
+              aria-label={t(language, 'nav.downloadPdf')}
+            >
+              {isDownloadingPdf ? (
+                <div className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin shrink-0" />
+              ) : (
+                <Download className="w-3 h-3 shrink-0" />
+              )}
+              <span className="font-mono text-[11px] font-bold">PDF</span>
+            </button>
+
             {/* INDICADOR TEXTUAL DE IDIOMA ATIVO (MOBILE) */}
             <div className="flex items-center gap-1 font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400 select-none">
               <Globe className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 opacity-80 shrink-0" />
